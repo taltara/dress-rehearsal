@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.jpg" alt="Dress rehearsal" width="160" align="right">
+
 # Dress rehearsal
 
 **Real user experience and input, before your first user.** Like [MiroFish](https://github.com/666ghj/MiroFish) for
