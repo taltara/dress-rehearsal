@@ -1,0 +1,106 @@
+# Dress rehearsal
+
+**Real user experience and input, before your first user.** Like [MiroFish](https://github.com/666ghj/MiroFish) for
+UI: a panel of simulated people walks your real, running build in a browser and shows you where they misread,
+hesitate or quit. Your coding agent reproduces each finding, fixes it between rounds, and signs off only when fresh
+personas get through the final build.
+
+**An essential gate for every feature you build.** Code review checks the code. A dress rehearsal checks what people
+will do with it.
+
+Created by **Tal Tarablus** ([@taltara](https://github.com/taltara)) · thetalosteam@gmail.com
+
+![Example report](docs/report-example.jpg)
+
+## In numbers
+
+From five live runs on two products (Nov–Dec 2026):
+
+- **75 findings, about 15 a run**, across two products.
+- **2.4 / 5**: the average score personas gave on a first run. That gap is what your first real users would have met.
+- **31 of 31** findings from two runs on GETFIT's training calculators fixed and re-checked before launch.
+
+## What makes it different
+
+Asking an agent to "pretend to be a user" gets you agreeable opinions. A dress rehearsal is a discipline loop with
+receipts:
+
+- **It checks itself.** Tell it the bugs you already know about; the personas aren't told. The report says how many
+  they caught, so you know what a clean result is worth.
+- **Nothing is fixed on a persona's word.** Every finding is reproduced first. What can't be reproduced, or was
+  caused by the test setup, is ruled out on the record.
+- **Rounds, then a fresh verification.** Fixes go in between rounds. Personas who weren't told what changed walk
+  the final build, and their results decide the verdict: Ship, Ship after fixes, Hold, or Not signed off.
+- **Behaviour, not promises.** It counts who reached the goal, in how many steps, and where they quit. Return visits
+  are staged by moving stored dates back days, not asked about.
+- **A panel that isn't one person ten times.** Quotas (a sceptic, a small phone, a returning user, an access need,
+  another language or right-to-left) and a deck of disruptions: reloads, typos, the back button, slow networks,
+  coming back eight days later.
+- **Results you can act on.** One `findings.json`, shown two ways: a short summary in chat, and a single offline HTML
+  report with a fix list where every finding has **Copy as issue** and **Copy fix prompt**.
+- **Owners decide.** Feature requests and matters of taste go to you as decisions, not into the code.
+
+## How a run goes
+
+| Tier | Personas | For |
+|---|---|---|
+| Quick | 3 + 1 to verify | One screen or a fix batch |
+| Standard | 6 in two rounds + 2 to verify | A new flow before release |
+| Full | 12 in three rounds + 2 to verify | Launch, onboarding, money, health |
+
+1. The agent proposes the cast, each persona's goal and the known issues to withhold. You agree.
+2. Each round walks one frozen build; state is reset between personas.
+3. Findings are triaged, reproduced and fixed between rounds.
+4. Fresh personas verify. If they hit a new blocker, it's fixed and verified again.
+5. You get the chat summary and `report.html`.
+
+## Used on
+
+- **[GETFIT](https://iget.fit)**: streamlined how people work through complex training plans and protocols.
+- **[Playbooq](https://playbooq.gg)**: removed the friction from scheduling and managing a gaming library.
+- **Loby**: made the main user flow reliable and easy to use.
+
+## Install
+
+**Claude Code**
+
+```
+/plugin marketplace add taltara/dress-rehearsal
+/plugin install dress-rehearsal@dress-rehearsal
+```
+
+**Other agents that read Agent Skills**: copy `skills/dress-rehearsal/` into your agent's skills folder. The skill
+itself is plain Markdown; it needs a browser tool and subagents to run.
+
+Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."*
+
+**Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
+MCP) and subagents. Node is optional; it renders the HTML report.
+
+## What's inside
+
+| File | What it is |
+|---|---|
+| `SKILL.md` | The loop, verdict rules, chat summary shape, red flags |
+| `cast-and-scenarios.md` | Tiers, quotas, the disruption deck, goals with a finish line, the back-test |
+| `brief-template.md` | The persona brief and its pre-launch checklist |
+| `harness.md` | Running safely in a shared browser: resets, time travel, harness artifacts |
+| `report-template.md` | Triage rules and the written report |
+| `report-schema.md` | The `findings.json` format |
+| `run-modes.md` | Custom counts, report-only runs, verification personas, no browser |
+| `assets/report.html`, `assets/render.mjs` | The offline HTML report and its renderer |
+
+## Honest limits
+
+These are simulated people. They don't get tired, use their thumbs, or lose interest over a week. A persona run
+finds what a careful newcomer would trip on; it doesn't replace watching real users.
+
+How the skill itself was tested, with and without it: [docs/testing.md](docs/testing.md).
+
+## Contributing and contact
+
+Issues and discussions are open. For collaborations: thetalosteam@gmail.com.
+
+## License
+
+MIT © Tal Tarablus. If you build on it, a link back is appreciated.

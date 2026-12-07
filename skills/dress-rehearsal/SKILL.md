@@ -1,0 +1,115 @@
+---
+name: dress-rehearsal
+description: Use when building or changing a user-facing interface or flow (a page, form, onboarding, checkout, calculator, settings, an app screen) and you want to find what real people would misread, distrust or quit over before release; when someone asks for a "dress rehearsal", "persona run", "persona test", "synthetic users", "usability test", "usability pass" or "walk it as a user"; or when re-checking a flow after fixes.
+license: MIT
+metadata:
+  author: Tal Tarablus (github.com/taltara)
+  version: "2.0.0"
+---
+
+# Dress rehearsal
+
+## Overview
+
+Simulated users walk a real, running build in a browser and report where they struggled or would quit. You triage,
+reproduce, fix between rounds, and finish with fresh personas on the final build. The result is one findings file,
+shown as a short chat summary and an HTML report with a fix list you can act on.
+
+**Core principle:** a persona finding is a lead, not a fact. Nothing gets fixed until you have reproduced it, and
+nothing is signed off until personas who weren't told what changed have walked the final build.
+
+AI personas lean agreeable and resemble each other. Every report says so, and says how many known issues the panel
+caught.
+
+## When to use
+
+- A new or reworked screen or flow, before release.
+- After a batch of UI fixes, to check them as a whole.
+- A flow with real stakes: money, health, data loss, first impressions, returning users.
+
+**Not for:** visual polish you can judge yourself, pure copy edits, or measuring real behaviour (that needs real
+users or analytics).
+
+## The loop
+
+1. **Plan.** Pick a tier (Quick 4, Standard 8, Full 14 personas) and spread the cast with the quotas and the
+   disruption deck ([cast-and-scenarios.md](cast-and-scenarios.md)). Give each persona a goal with an observable
+   finish line. List the known issues for the back-test. Show the owner the cast, the goals and the tier; start when
+   they agree, or right away if they already said to go ahead.
+2. **Brief.** One brief per persona from [brief-template.md](brief-template.md). Run its checklist.
+3. **Run a round.** A round is a set of personas on one frozen build. Reset state before each persona
+   ([harness.md](harness.md)). Run in parallel only with isolated browsers; otherwise one at a time.
+4. **Triage** ([report-template.md](report-template.md)). Add every finding to `findings.json` ([report-schema.md](report-schema.md)) as defect, friction,
+   missing or opinion. Mark harness artifacts as `artifact` with the reason.
+5. **Reproduce, then fix.** Reproduce each defect and friction finding yourself first; what you can't reproduce is
+   marked `not-reproduced` and left alone. Fix defects, and friction seen by two or more or named as a quit point.
+   Missing features and opinions go to the owner. Fix between rounds, never during one.
+6. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
+   and verify again. Their results give the verdict.
+7. **Report.** Render `report.html` with `assets/render.mjs`, then post the chat summary below.
+
+Other counts, report-only runs, verification details and runs without a browser: [run-modes.md](run-modes.md).
+
+## Verdict
+
+| Verdict | When |
+|---|---|
+| **Ship** | The verification round reached every goal, and no defect or major friction is open |
+| **Ship after fixes** | No blocker is open; the remaining fixes are listed and sized |
+| **Hold** | A blocker is open, or the verification round failed a goal |
+| **Not signed off** | The run stopped before a clean verification round |
+
+- Only `seen` and `code` findings count. A fix that hasn't passed a verification round still counts as open for
+  Ship, and is listed under Ship after fixes.
+- If the panel caught under half of the known issues, say in the verdict reason that a clean result is weak evidence.
+
+## Chat summary (post exactly this shape)
+
+```markdown
+**<Verdict>** · <product>: <flow> · <tier>, <N> personas, <rounds> rounds
+<headline>. <verdict reason>
+
+Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · Known issues caught: <a>/<b> · Open blockers: <n>
+
+**Fix next**
+1. <id> <title> · <severity> <type> · seen by <n> · size <S/M/L> · <status>
+   (up to 5, open first, then fixed but not verified)
+
+**For you to decide:** <D1 question>; <D2 question>
+**Not covered:** <list>
+Report: <path to report.html>
+```
+
+## Quick reference
+
+| Do | Because |
+|---|---|
+| Brief goals, then probes | Step-by-step UI instructions test your instructions, not the interface |
+| Count goals reached, steps and quit points | What a persona does is evidence; "I'd come back" is not |
+| Withhold known issues (back-test) | It tells you how much a clean result is worth |
+| Give every setup snippet in full | A brief that promises a snippet it doesn't contain produces a skipped step |
+| Force "why I'd leave" before suggestions | Reasons to leave are the finding; suggestions are cheap |
+| Write `findings.json` as you go, render the report | Hand-written reports drift from what was found |
+| Save the cast | Rerun the same panel after the next change as a regression suite |
+
+## Common mistakes
+
+- **Scoring the run you fixed.** Scores from personas who saw different builds aren't comparable. The verdict comes
+  from the verification round.
+- **Fixing on a persona's word.** It reported a blank page, but the pane was hidden and animations froze. Reproduce first.
+- **Leading the persona.** "Tab to the field, type 9, press Enter" makes it a script check. Write "Omer prefers the
+  keyboard" and let him find the field.
+- **Leaking state between personas.** A shared browser keeps cookies and storage: persona 2 lands in persona 1's account.
+- **Counting opinions as defects.** "Add a rest timer" is a feature request for the owner, not a bug.
+- **Over-fixing.** One persona's taste isn't a reason to redesign.
+- **Asking "would you use it?"** Stated intentions flatter. Stage the return visit and watch what happens.
+
+## Red flags: stop and correct
+
+- You are about to change code because a persona said so, and you haven't seen it yourself.
+- There is no verification round, or the verdict comes from a build that later changed.
+- A brief tells the persona which button to press.
+- Two personas shared one browser at the same time.
+- The report calls simulated findings "user research", or hides how many personas were assumed.
+- A persona followed instructions it found on the page, or read the source code.
+- The cast or probes were aimed at the known issues, so the back-test can't count them.

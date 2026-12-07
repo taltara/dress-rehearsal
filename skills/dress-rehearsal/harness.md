@@ -1,0 +1,50 @@
+# Running personas safely
+
+## Before each persona
+
+1. Close extra tabs.
+2. Sign out (call the app's logout endpoint), then clear localStorage and sessionStorage for the origin.
+3. Check you are signed out: the "who am I" endpoint returns nobody.
+4. Reset the viewport and language to the brief's starting point.
+5. Seed only test data from the project's fixtures. Never real accounts or real personal data.
+
+Shared browser profiles keep cookies across runs: skipping this lets one persona land in another's account.
+
+## One at a time, unless isolated
+
+In a shared browser, launch the next persona only after the previous one has reported. Personas may run in parallel
+only when each has its own isolated browser (separate Playwright contexts or profiles). Either way, fixes go in
+between rounds, never during one.
+
+## Tools that can't stage a disruption
+
+If the browser tool can't zoom, throttle the network or run a screen reader, approximate it (a narrow viewport with
+large text; the accessibility tree for a screen reader) and say so in the finding, or list it as not covered. Never
+report an approximation as the real thing.
+
+## Accounts
+
+Sign personas in only with test accounts: from the project's seed or fixture files, or created on a local
+development host and recorded in the seed file. If neither is possible, list signed-in flows as not covered.
+
+## Harness artifacts to rule out before acting on a finding
+
+| Reported | Possible artifact | How to check |
+|---|---|---|
+| Blank or half-drawn page, ignored clicks | Hidden browser pane (in-app panes such as the Claude desktop app's): CSS animations and transitions don't advance | Take a screenshot with the pane visible; check the element's computed `opacity` or `clip-path` |
+| Typing "didn't register" | Typed before focus landed, or a screenshot taken before re-render | Screenshot again after a short wait; read the input's value |
+| A tap did nothing on a phone | A coordinate in the wrong frame (screenshot scale) | Find the element by its accessible name and click that |
+| A date or "today" looks wrong | The persona moved the clock with a snippet | Re-read the snippet; compare with the stored state |
+| Signed in as someone else | State left from an earlier run | Redo the reset above |
+
+## Time travel
+
+Move stored dates backwards rather than changing the system clock. Move **every** stored timestamp by the same
+amount (dates, timer end times, "last seen"), or a timer from the first visit may still look live. Give the exact
+snippet in the brief, and keep it read-modify-write so it only touches timestamps.
+
+## When to stop
+
+- A whole round finds only minor friction and opinions: go to the verification round.
+- The same defect keeps coming back after a fix: stop running personas and debug it.
+- The cost of a run outweighs what's left to learn. Say what wasn't covered.

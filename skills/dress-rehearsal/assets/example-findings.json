@@ -1,0 +1,443 @@
+{
+  "run": {
+    "product": "Tally (fictional example)",
+    "flow": "Create and send a first invoice",
+    "url": "http://localhost:3000/invoices/new",
+    "build": "a1b2c3d",
+    "date": "2026-12-07",
+    "tier": "standard",
+    "verdict": "ship-after-fixes",
+    "verdict_reason": "Both blockers are fixed and passed the verification round. One major finding is fixed but not yet verified, and two decisions are open.",
+    "headline": "Six of eight got through; returning users lost their drafts",
+    "cost": "3 rounds, 8 personas, about 2 h",
+    "mode": "fix"
+  },
+  "panel": [
+    {
+      "id": "P1",
+      "name": "Dana, 52, bookkeeper",
+      "basis": "sourced",
+      "device": "phone 390×844",
+      "input": "touch",
+      "language": "en",
+      "attitude": "sceptic",
+      "level": "beginner",
+      "visit": "returning after days",
+      "stakes": "her clients' money",
+      "returning": true,
+      "disruptions": [
+        "back after 8 days"
+      ],
+      "round": "1",
+      "goal_reached": false,
+      "steps": 14,
+      "quit_point": "Drafts list looked empty",
+      "score": 2
+    },
+    {
+      "id": "P2",
+      "name": "Omar, 29, freelance designer",
+      "basis": "assumed",
+      "device": "laptop 1280×800",
+      "input": "keyboard",
+      "language": "en",
+      "attitude": "impatient",
+      "level": "expert",
+      "visit": "first time",
+      "stakes": "a late payment",
+      "returning": false,
+      "disruptions": [
+        "typo in amount"
+      ],
+      "round": "1",
+      "goal_reached": true,
+      "steps": 11,
+      "quit_point": null,
+      "score": 3
+    },
+    {
+      "id": "P3",
+      "name": "Noa, 34, café owner",
+      "basis": "assumed",
+      "device": "phone 375×812",
+      "input": "touch",
+      "language": "he (RTL)",
+      "attitude": "busy",
+      "level": "beginner",
+      "visit": "first time",
+      "stakes": "low",
+      "returning": false,
+      "disruptions": [
+        "reload mid-task"
+      ],
+      "round": "1",
+      "goal_reached": false,
+      "steps": 9,
+      "quit_point": "Lost line items on reload",
+      "score": 2
+    },
+    {
+      "id": "P4",
+      "name": "Lee, 61, retired consultant",
+      "basis": "assumed",
+      "device": "laptop 200% zoom",
+      "input": "mouse",
+      "language": "en",
+      "attitude": "careful",
+      "level": "intermediate",
+      "visit": "returning after days",
+      "stakes": "low",
+      "returning": true,
+      "disruptions": [
+        "back after 2 days"
+      ],
+      "round": "2",
+      "goal_reached": true,
+      "steps": 13,
+      "quit_point": null,
+      "score": 3
+    },
+    {
+      "id": "P5",
+      "name": "Maya, 23, student tutor",
+      "basis": "assumed",
+      "device": "phone 390×844",
+      "input": "touch",
+      "language": "en",
+      "attitude": "first-timer",
+      "level": "beginner",
+      "visit": "first time",
+      "stakes": "low",
+      "returning": false,
+      "disruptions": [
+        "back button"
+      ],
+      "round": "2",
+      "goal_reached": true,
+      "steps": 8,
+      "quit_point": null,
+      "score": 4
+    },
+    {
+      "id": "P6",
+      "name": "Avi, 45, plumber",
+      "basis": "assumed",
+      "device": "tablet 768×1024",
+      "input": "touch",
+      "language": "he (RTL)",
+      "attitude": "sceptic",
+      "level": "intermediate",
+      "visit": "first time",
+      "stakes": "a late payment",
+      "returning": false,
+      "disruptions": [
+        "slow network"
+      ],
+      "round": "2",
+      "goal_reached": true,
+      "steps": 10,
+      "quit_point": null,
+      "score": 3
+    },
+    {
+      "id": "P7",
+      "name": "Rina, 38, accountant",
+      "basis": "sourced",
+      "device": "laptop 1440×900",
+      "input": "keyboard",
+      "language": "en",
+      "attitude": "sceptic",
+      "level": "expert",
+      "visit": "returning after days",
+      "stakes": "her firm's reputation",
+      "returning": true,
+      "disruptions": [
+        "back after 8 days"
+      ],
+      "round": "verify",
+      "goal_reached": true,
+      "steps": 7,
+      "quit_point": null,
+      "score": 4
+    },
+    {
+      "id": "P8",
+      "name": "Tom, 27, photographer",
+      "basis": "assumed",
+      "device": "phone 375×812",
+      "input": "touch",
+      "language": "en",
+      "attitude": "impatient",
+      "level": "intermediate",
+      "visit": "first time",
+      "stakes": "low",
+      "returning": false,
+      "disruptions": [
+        "reload mid-task"
+      ],
+      "round": "verify",
+      "goal_reached": true,
+      "steps": 7,
+      "quit_point": null,
+      "score": 4
+    }
+  ],
+  "funnel": {
+    "steps": [
+      "Open",
+      "Add client",
+      "Line items",
+      "Send",
+      "Come back"
+    ],
+    "results": {
+      "P1": [
+        "pass",
+        "pass",
+        "struggle",
+        "pass",
+        "quit"
+      ],
+      "P2": [
+        "pass",
+        "pass",
+        "struggle",
+        "pass",
+        "skip"
+      ],
+      "P3": [
+        "pass",
+        "struggle",
+        "quit",
+        "skip",
+        "skip"
+      ],
+      "P4": [
+        "pass",
+        "pass",
+        "pass",
+        "struggle",
+        "pass"
+      ],
+      "P5": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "skip"
+      ],
+      "P6": [
+        "struggle",
+        "pass",
+        "pass",
+        "pass",
+        "skip"
+      ],
+      "P7": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "P8": [
+        "pass",
+        "pass",
+        "pass",
+        "pass",
+        "skip"
+      ]
+    }
+  },
+  "backtest": [
+    {
+      "id": "K1",
+      "title": "Tax shows three decimals on the total",
+      "caught_by": [
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "id": "K2",
+      "title": "Due date picker starts on Sunday in Hebrew",
+      "caught_by": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Line items vanish on reload",
+      "type": "defect",
+      "severity": "blocker",
+      "seen_by": [
+        "P3"
+      ],
+      "evidence": "seen",
+      "where": "/invoices/new",
+      "quote": "I added four items, the page refreshed and they were gone. I'm not typing that again.",
+      "repro": [
+        "Add two line items",
+        "Reload the page"
+      ],
+      "expected": "The items are still there",
+      "actual": "The invoice form is empty",
+      "status": "verified",
+      "size": "S",
+      "fix_hint": "Autosave the draft on each change",
+      "owner_decision": false
+    },
+    {
+      "id": "F2",
+      "title": "Drafts are hidden behind the filter menu",
+      "type": "friction",
+      "severity": "blocker",
+      "seen_by": [
+        "P1",
+        "P4"
+      ],
+      "evidence": "seen",
+      "where": "/invoices",
+      "quote": "Where did my invoice go? I'd assume it was lost.",
+      "repro": [
+        "Create an invoice and leave without sending",
+        "Come back and open /invoices"
+      ],
+      "expected": "The draft is listed",
+      "actual": "Only sent invoices show until Drafts is picked under Filter",
+      "status": "verified",
+      "size": "S",
+      "fix_hint": "List drafts by default, labelled Draft",
+      "owner_decision": false
+    },
+    {
+      "id": "F3",
+      "title": "Amount field rejects a comma without saying why",
+      "type": "friction",
+      "severity": "major",
+      "seen_by": [
+        "P2",
+        "P6"
+      ],
+      "evidence": "code",
+      "where": "Line item amount",
+      "quote": "I typed 1,200 and the box went red. Red for what?",
+      "repro": [
+        "Type 1,200 in Amount"
+      ],
+      "expected": "1200 is accepted, or the error says to remove the comma",
+      "actual": "Red border, no message",
+      "status": "fixed",
+      "size": "S",
+      "fix_hint": "Accept thousands separators; show a message for anything else",
+      "owner_decision": false
+    },
+    {
+      "id": "F4",
+      "title": "Send button sits below the fold on phones",
+      "type": "friction",
+      "severity": "minor",
+      "seen_by": [
+        "P5"
+      ],
+      "evidence": "seen",
+      "where": "/invoices/new on 375px",
+      "repro": [
+        "Open on a 375px wide phone",
+        "Fill one line item"
+      ],
+      "expected": "Send is visible or sticky",
+      "actual": "Send needs a scroll past the notes field",
+      "status": "open",
+      "size": "S",
+      "fix_hint": "Make the action bar sticky on small screens",
+      "owner_decision": false
+    },
+    {
+      "id": "F5",
+      "title": "Recurring invoices",
+      "type": "missing",
+      "severity": "minor",
+      "seen_by": [
+        "P1",
+        "P6"
+      ],
+      "evidence": "inferred",
+      "quote": "I bill the same three clients every month.",
+      "status": "owner",
+      "owner_decision": true
+    },
+    {
+      "id": "F6",
+      "title": "The blue send button feels too playful for invoices",
+      "type": "opinion",
+      "severity": "minor",
+      "seen_by": [
+        "P7"
+      ],
+      "evidence": "seen",
+      "status": "owner",
+      "owner_decision": true
+    },
+    {
+      "id": "F7",
+      "title": "Client email field marked invalid for a plus address",
+      "type": "defect",
+      "severity": "major",
+      "seen_by": [
+        "P2"
+      ],
+      "evidence": "seen",
+      "where": "Add client",
+      "repro": [
+        "Enter name+billing@example.com as the client email"
+      ],
+      "expected": "Accepted",
+      "actual": "Accepted when re-tried on a clean form; the persona had a trailing space",
+      "status": "not-reproduced",
+      "size": "S",
+      "owner_decision": false
+    },
+    {
+      "id": "F8",
+      "title": "Page looked half-drawn after sending",
+      "type": "defect",
+      "severity": "major",
+      "seen_by": [
+        "P6"
+      ],
+      "evidence": "seen",
+      "actual": "The browser pane was hidden, which pauses animations; the page is fine when visible",
+      "status": "artifact",
+      "owner_decision": false
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "question": "Add recurring invoices?",
+      "raised_by": [
+        "P1",
+        "P6"
+      ],
+      "why": "Two of eight bill the same clients monthly; both said they'd keep a spreadsheet otherwise"
+    },
+    {
+      "id": "D2",
+      "question": "Change the send button's style?",
+      "raised_by": [
+        "P7"
+      ],
+      "why": "One persona's taste; no one hesitated over it"
+    }
+  ],
+  "not_covered": [
+    "Card payments",
+    "Screen readers",
+    "Second user on the same account"
+  ],
+  "working": [
+    "Everyone found Add client without help",
+    "The sent confirmation was clear to all eight, in both languages"
+  ]
+}

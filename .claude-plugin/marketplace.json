@@ -1,0 +1,16 @@
+{
+  "name": "dress-rehearsal",
+  "description": "Dress rehearsal by Tal Tarablus: a usability gate for AI coding agents.",
+  "owner": {
+    "name": "Tal Tarablus",
+    "email": "thetalosteam@gmail.com",
+    "url": "https://github.com/taltara"
+  },
+  "plugins": [
+    {
+      "name": "dress-rehearsal",
+      "source": "./",
+      "description": "A usability gate for AI coding agents: simulated users walk your running build in rounds, the agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report."
+    }
+  ]
+}
