@@ -10,7 +10,7 @@
     {
       "name": "dress-rehearsal",
       "source": "./",
-      "description": "A usability gate for AI coding agents: simulated users walk your running build in rounds, the agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report."
+      "description": "Real user experience and input, before your first user. Simulated users walk your running build in rounds; your agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report."
     }
   ]
 }

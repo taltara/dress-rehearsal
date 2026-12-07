@@ -1,7 +1,7 @@
 {
   "name": "dress-rehearsal",
   "version": "2.0.2",
-  "description": "A usability gate for AI coding agents: simulated users walk your running build in rounds, the agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report.",
+  "description": "Real user experience and input, before your first user. Simulated users walk your running build in rounds; your agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report.",
   "icon": ".claude-plugin/icon.jpg",
   "author": {
     "name": "Tal Tarablus",
@@ -10,6 +10,10 @@
   },
   "homepage": "https://github.com/taltara/dress-rehearsal",
   "repository": "https://github.com/taltara/dress-rehearsal",
+  "documentationUrl": "https://github.com/taltara/dress-rehearsal#readme",
+  "supportUrl": "https://github.com/taltara/dress-rehearsal/issues",
+  "privacyPolicyUrl": "https://github.com/taltara/dress-rehearsal/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/taltara/dress-rehearsal/blob/main/LICENSE",
   "license": "MIT",
   "keywords": [
     "usability-testing",
