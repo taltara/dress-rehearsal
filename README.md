@@ -1,4 +1,4 @@
-<img src=".claude-plugin/icon.jpg" alt="Dress rehearsal" width="160" align="right">
+<img src="https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/icon.jpg" alt="Dress rehearsal" width="160" align="right">
 
 # Dress rehearsal
 
