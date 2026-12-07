@@ -12,7 +12,7 @@ will do with it.
 
 Created by **Tal Tarablus** ([@taltara](https://github.com/taltara)) · thetalosteam@gmail.com
 
-![Example report](docs/report-example.jpg)
+![Example report](https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/report-example.jpg)
 
 ## In numbers
 

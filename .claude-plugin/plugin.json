@@ -1,6 +1,6 @@
 {
   "name": "dress-rehearsal",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Real user experience and input, before your first user. Simulated users walk your running build in rounds; your agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report.",
   "icon": ".claude-plugin/icon.jpg",
   "author": {
