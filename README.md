@@ -88,7 +88,7 @@ MCP) and subagents. Node is optional; it fills in the HTML report.
 | `report-template.md` | Triage rules and the written report |
 | `report-schema.md` | The `findings.json` format |
 | `run-modes.md` | Custom counts, report-only runs, verification personas, no browser |
-| `assets/report.html` | The offline HTML report template (rendered by a one-line snippet in `report-schema.md`) |
+| `report-page.md` | The offline HTML report template, filled in by a short snippet in `report-schema.md` |
 
 ## Honest limits
 

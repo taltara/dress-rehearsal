@@ -76,14 +76,16 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 ```bash
 node -e '
 const fs = require("fs");
-const [template, src, out] = process.argv.slice(1);
+const [page, src, out] = process.argv.slice(1);
+const md = fs.readFileSync(page, "utf8");
+const html = md.slice(md.indexOf("```html\n") + 8, md.lastIndexOf("\n```"));
 const data = JSON.parse(fs.readFileSync(src, "utf8"));
 for (const k of ["run", "panel", "findings"]) if (!data[k]) throw new Error("findings.json is missing " + k);
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
-fs.writeFileSync(out, fs.readFileSync(template, "utf8").replace("{\"__FINDINGS__\": true}", () => json));
+fs.writeFileSync(out, html.replace("{\"__FINDINGS__\": true}", () => json));
 console.log("Wrote " + out);
-' "<skill-dir>/assets/report.html" findings.json report.html
+' "<skill-dir>/report-page.md" findings.json report.html
 ```
 
-No Node? Copy `assets/report.html` and replace its line `{"__FINDINGS__": true}` with the JSON, writing every `<`
+No Node? Copy the HTML block from `report-page.md` into `report.html` and replace its line `{"__FINDINGS__": true}` with the JSON, writing every `<`
 inside the JSON as `\u003c`. Never write the HTML by hand.

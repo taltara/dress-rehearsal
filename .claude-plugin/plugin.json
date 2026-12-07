@@ -1,7 +1,8 @@
 {
   "name": "dress-rehearsal",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "A usability gate for AI coding agents: simulated users walk your running build in rounds, the agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report.",
+  "icon": ".claude-plugin/icon.jpg",
   "author": {
     "name": "Tal Tarablus",
     "email": "thetalosteam@gmail.com",

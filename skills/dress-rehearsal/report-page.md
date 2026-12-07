@@ -1,3 +1,9 @@
+# Report page template
+
+The offline HTML report. Don't edit or hand-write it: the snippet in [report-schema.md](report-schema.md) copies the
+block below into `report.html` and puts `findings.json` where the line `{"__FINDINGS__": true}` is.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -228,3 +234,4 @@
 </script>
 </body>
 </html>
+```
