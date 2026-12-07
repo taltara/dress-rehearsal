@@ -75,7 +75,7 @@ itself is plain Markdown; it needs a browser tool and subagents to run.
 Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."*
 
 **Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
-MCP) and subagents. Node is optional; it renders the HTML report.
+MCP) and subagents. Node is optional; it fills in the HTML report.
 
 ## What's inside
 
@@ -88,7 +88,7 @@ MCP) and subagents. Node is optional; it renders the HTML report.
 | `report-template.md` | Triage rules and the written report |
 | `report-schema.md` | The `findings.json` format |
 | `run-modes.md` | Custom counts, report-only runs, verification personas, no browser |
-| `assets/report.html`, `assets/render.mjs` | The offline HTML report and its renderer |
+| `assets/report.html` | The offline HTML report template (rendered by a one-line snippet in `report-schema.md`) |
 
 ## Honest limits
 

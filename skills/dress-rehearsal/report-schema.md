@@ -70,9 +70,20 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 
 ## Rendering
 
+`<skill-dir>` is this skill's folder (the base directory shown when the skill loads). Run from the folder that holds
+`findings.json`:
+
 ```bash
-node <skill-dir>/assets/render.mjs findings.json report.html
+node -e '
+const fs = require("fs");
+const [template, src, out] = process.argv.slice(1);
+const data = JSON.parse(fs.readFileSync(src, "utf8"));
+for (const k of ["run", "panel", "findings"]) if (!data[k]) throw new Error("findings.json is missing " + k);
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+fs.writeFileSync(out, fs.readFileSync(template, "utf8").replace("{\"__FINDINGS__\": true}", () => json));
+console.log("Wrote " + out);
+' "<skill-dir>/assets/report.html" findings.json report.html
 ```
 
-No Node? Copy `assets/report.html` and replace its line `{"__FINDINGS__": true}` with the JSON. Never write the
-HTML by hand.
+No Node? Copy `assets/report.html` and replace its line `{"__FINDINGS__": true}` with the JSON, writing every `<`
+inside the JSON as `\u003c`. Never write the HTML by hand.

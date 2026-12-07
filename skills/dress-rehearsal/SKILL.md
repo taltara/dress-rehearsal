@@ -4,7 +4,7 @@ description: Use when building or changing a user-facing interface or flow (a pa
 license: MIT
 metadata:
   author: Tal Tarablus (github.com/taltara)
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Dress rehearsal
@@ -46,7 +46,7 @@ users or analytics).
    Missing features and opinions go to the owner. Fix between rounds, never during one.
 6. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
    and verify again. Their results give the verdict.
-7. **Report.** Render `report.html` with `assets/render.mjs`, then post the chat summary below.
+7. **Report.** Render `report.html` from `findings.json` (the snippet in report-schema.md), then post the chat summary below.
 
 Other counts, report-only runs, verification details and runs without a browser: [run-modes.md](run-modes.md).
 

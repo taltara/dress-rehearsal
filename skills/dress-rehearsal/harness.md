@@ -22,9 +22,11 @@ If the browser tool can't zoom, throttle the network or run a screen reader, app
 large text; the accessibility tree for a screen reader) and say so in the finding, or list it as not covered. Never
 report an approximation as the real thing.
 
-## Accounts
+## Accounts and the user's data
 
-Sign personas in only with test accounts: from the project's seed or fixture files, or created on a local
+Never read, copy or reuse cookies, tokens, passwords or saved sign-ins, and never touch browser data for any site
+other than the build under test. The reset above only clears storage for that one local origin. Sign personas in
+only with test accounts: from the project's seed or fixture files, or created on a local
 development host and recorded in the seed file. If neither is possible, list signed-in flows as not covered.
 
 ## Harness artifacts to rule out before acting on a finding
