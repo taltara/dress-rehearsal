@@ -46,7 +46,7 @@ Done when: <the observable finish line, e.g. "a plan for session 1 is on screen"
 3. **Score** 1–5 by what happened, not by what you'd do later: 1 = didn't reach the goal; 2 = reached it with real
    trouble; 3 = reached it with hesitation; 4 = smooth, minor gripes; 5 = smooth and better than what they use now.
    One sentence why.
-4. **Funnel**: each step tried → pass / struggle / quit.
+4. **Funnel**: for each step you tried, whether you passed it, struggled or quit.
 5. **Findings**, each as: title; where; the steps that lead to it; expected and actual; your words in the moment
    (one short quote); type (defect / friction / missing feature / content opinion); severity (blocker / major /
    minor); a fix suggestion; a screenshot name if you took one.

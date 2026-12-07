@@ -43,7 +43,7 @@ Reached the goal: <x>/<N> · Known issues caught: <a>/<b> · Open blockers: <n>
 
 ## Panel and funnel
 | Persona | Device · input · language | Round | Goal | Quit at |
-| Step | P1 | P2 | … |   (pass / struggle / quit / skip)
+| Step | P1 | P2 | … |   (each cell: passed, struggled, quit or skipped)
 
 ## Ruled out
 <not-reproduced and artifact findings, one line each with the reason.>
