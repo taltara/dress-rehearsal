@@ -1,12 +1,12 @@
 # findings.json
 
-One file per run. Both views come from it: the chat summary and `report.html`. Write it as you go: add a finding
+One file per run. The chat summary comes from it, and so does `report.html` when the project has the HTML add-on. Write it as you go: add a finding
 when a persona reports it, then update its `status` as you reproduce and fix it.
 
 ```json
 {
   "run": {
-    "product": "Tally", "flow": "Create and send a first invoice", "url": "http://localhost:3000/invoices/new",
+    "product": "Tally", "flow": "Create and send a first invoice", "url": "the local dev build, invoices page",
     "build": "a1b2c3d", "date": "2026-12-07", "tier": "standard", "cost": "3 rounds, 8 personas, about 2 h",
     "verdict": "ship-after-fixes",
     "verdict_reason": "No blockers left; one major finding is fixed but not yet verified.",
@@ -67,25 +67,3 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 - `missing` and `opinion` findings get `"status": "owner"` and `"owner_decision": true`, and go in `decisions` too.
 - `not-reproduced` and `artifact` findings stay in the file with a note in `actual`, so nobody chases them again.
 - A finding with one entry in `seen_by` is shown as "seen once".
-
-## Rendering
-
-`<skill-dir>` is this skill's folder (the base directory shown when the skill loads). Run from the folder that holds
-`findings.json`:
-
-```bash
-node -e '
-const fs = require("fs");
-const [page, src, out] = process.argv.slice(1);
-const md = fs.readFileSync(page, "utf8");
-const html = md.slice(md.indexOf("```html\n") + 8, md.lastIndexOf("\n```"));
-const data = JSON.parse(fs.readFileSync(src, "utf8"));
-for (const k of ["run", "panel", "findings"]) if (!data[k]) throw new Error("findings.json is missing " + k);
-const json = JSON.stringify(data).replace(/</g, "\\u003c");
-fs.writeFileSync(out, html.replace("{\"__FINDINGS__\": true}", () => json));
-console.log("Wrote " + out);
-' "<skill-dir>/report-page.md" findings.json report.html
-```
-
-No Node? Copy the HTML block from `report-page.md` into `report.html` and replace its line `{"__FINDINGS__": true}` with the JSON, writing every `<`
-inside the JSON as `\u003c`. Never write the HTML by hand.

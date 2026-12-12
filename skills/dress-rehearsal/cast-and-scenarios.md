@@ -89,7 +89,7 @@ docs/personas/
   calibration.md               # back-test hit rate per run
   <flow>/briefs/P1.md          # the brief as sent
   <flow>/<date>/findings.json  # report-schema.md
-  <flow>/<date>/report.html
+  <flow>/<date>/report.html    # only with the HTML add-on
 ```
 
 Rerun the cast against each release candidate. A finding that comes back is a regression; one that disappears is a

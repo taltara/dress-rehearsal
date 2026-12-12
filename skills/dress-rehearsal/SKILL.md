@@ -3,8 +3,8 @@ name: dress-rehearsal
 description: Use when building or changing a user-facing interface or flow (a page, form, onboarding, checkout, calculator, settings, an app screen) and you want to find what real people would misread, distrust or quit over before release; when someone asks for a "dress rehearsal", "persona run", "persona test", "synthetic users", "usability test", "usability pass" or "walk it as a user"; or when re-checking a flow after fixes.
 license: MIT
 metadata:
-  author: Tal Tarablus (github.com/taltara)
-  version: "2.0.5"
+  author: Tal Tarablus
+  version: "2.0.6"
 ---
 
 # Dress rehearsal
@@ -13,7 +13,7 @@ metadata:
 
 Simulated users walk a real, running build in a browser and report where they struggled or would quit. You triage,
 reproduce, fix between rounds, and finish with fresh personas on the final build. The result is one findings file,
-shown as a short chat summary and an HTML report with a fix list you can act on.
+shown as a short chat summary with a fix list you can act on.
 
 **Core principle:** a persona finding is a lead, not a fact. Nothing gets fixed until you have reproduced it, and
 nothing is signed off until personas who weren't told what changed have walked the final build.
@@ -46,7 +46,8 @@ users or analytics).
    Missing features and opinions go to the owner. Fix between rounds, never during one.
 6. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
    and verify again. Their results give the verdict.
-7. **Report.** Render `report.html` from `findings.json` (the snippet in report-schema.md), then post the chat summary below.
+7. **Report.** Post the chat summary below, built from `findings.json`. If the project has
+   `docs/personas/report-page.md` (an optional HTML report), also render `report.html` as that file describes.
 
 Other counts, report-only runs, verification details and runs without a browser: [run-modes.md](run-modes.md).
 
@@ -77,7 +78,7 @@ Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · K
 
 **For you to decide:** <D1 question>; <D2 question>
 **Not covered:** <list>
-Report: <path to report.html>
+Findings: <path to findings.json> (and report.html, if rendered)
 ```
 
 ## Quick reference

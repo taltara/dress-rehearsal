@@ -2,7 +2,7 @@
   "run": {
     "product": "Tally (fictional example)",
     "flow": "Create and send a first invoice",
-    "url": "http://localhost:3000/invoices/new",
+    "url": "the local dev build, invoices page",
     "build": "a1b2c3d",
     "date": "2026-12-07",
     "tier": "standard",
@@ -390,7 +390,7 @@
       "evidence": "seen",
       "where": "Add client",
       "repro": [
-        "Enter name+billing@example.com as the client email"
+        "Enter an email with a plus sign (name+billing) as the client email"
       ],
       "expected": "Accepted",
       "actual": "Accepted when re-tried on a clean form; the persona had a trailing space",

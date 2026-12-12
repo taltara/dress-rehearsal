@@ -38,8 +38,8 @@ receipts:
 - **A panel that isn't one person ten times.** Quotas (a sceptic, a small phone, a returning user, an access need,
   another language or right-to-left) and a deck of disruptions: reloads, typos, the back button, slow networks,
   coming back eight days later.
-- **Results you can act on.** One `findings.json`, shown two ways: a short summary in chat, and a single offline HTML
-  report with a fix list where every finding has **Copy as issue** and **Copy fix prompt**.
+- **Results you can act on.** One `findings.json` and a short summary in chat with a fix list. Add the optional HTML
+  report (below) and every finding also gets **Copy as issue** and **Copy fix prompt**.
 - **Owners decide.** Feature requests and matters of taste go to you as decisions, not into the code.
 
 ## How a run goes
@@ -54,7 +54,7 @@ receipts:
 2. Each round walks one frozen build; state is reset between personas.
 3. Findings are triaged, reproduced and fixed between rounds.
 4. Fresh personas verify. If they hit a new blocker, it's fixed and verified again.
-5. You get the chat summary and `report.html`.
+5. You get the chat summary and `findings.json` (plus `report.html` with the add-on).
 
 ## Used on
 
@@ -77,7 +77,16 @@ itself is plain Markdown; it needs a browser tool and subagents to run.
 Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."*
 
 **Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
-MCP) and subagents. Node is optional; it fills in the HTML report.
+MCP) and subagents.
+
+**Optional HTML report:** save
+[report-page.md](https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/report-page.md) as
+`docs/personas/report-page.md` in your project, and each run also writes an offline `report.html` (shown above).
+It uses Node if you have it.
+
+```bash
+mkdir -p docs/personas && curl -fsSL -o docs/personas/report-page.md https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/report-page.md
+```
 
 ## What's inside
 
@@ -90,7 +99,6 @@ MCP) and subagents. Node is optional; it fills in the HTML report.
 | `report-template.md` | Triage rules and the written report |
 | `report-schema.md` | The `findings.json` format |
 | `run-modes.md` | Custom counts, report-only runs, verification personas, no browser |
-| `report-page.md` | The offline HTML report template, filled in by a short snippet in `report-schema.md` |
 
 ## Honest limits
 

@@ -24,7 +24,7 @@ Only `seen` and `code` findings count toward the verdict.
 
 ## Written report (when the owner wants one in the repository)
 
-Generate it from `findings.json`, so it says the same as `report.html`:
+Generate it from `findings.json`, so it says the same as the chat summary:
 
 ```markdown
 # Persona run: <flow> (<date>)

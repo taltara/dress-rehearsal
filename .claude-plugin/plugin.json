@@ -1,6 +1,6 @@
 {
   "name": "dress-rehearsal",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "description": "Real user experience and input, before your first user. Simulated users walk your running build in rounds; your agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report.",
   "author": {
     "name": "Tal Tarablus",
@@ -9,7 +9,7 @@
   },
   "homepage": "https://github.com/taltara/dress-rehearsal",
   "repository": "https://github.com/taltara/dress-rehearsal",
-  "documentationUrl": "https://github.com/taltara/dress-rehearsal#readme",
+  "documentationUrl": "https://github.com/taltara/dress-rehearsal",
   "supportUrl": "https://github.com/taltara/dress-rehearsal/issues",
   "privacyPolicyUrl": "https://github.com/taltara/dress-rehearsal/blob/main/PRIVACY.md",
   "termsOfServiceUrl": "https://github.com/taltara/dress-rehearsal/blob/main/LICENSE",
