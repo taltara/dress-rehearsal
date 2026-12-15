@@ -38,8 +38,8 @@ receipts:
 - **A panel that isn't one person ten times.** Quotas (a sceptic, a small phone, a returning user, an access need,
   another language or right-to-left) and a deck of disruptions: reloads, typos, the back button, slow networks,
   coming back eight days later.
-- **Results you can act on.** One `findings.json` and a short summary in chat with a fix list. Add the optional HTML
-  report (below) and every finding also gets **Copy as issue** and **Copy fix prompt**.
+- **Results you can act on.** One `findings.json` and a short summary in chat with a fix list. The optional HTML
+  report (below) adds **Copy as issue** and **Copy fix prompt** to every finding.
 - **Owners decide.** Feature requests and matters of taste go to you as decisions, not into the code.
 
 ## How a run goes
@@ -54,7 +54,7 @@ receipts:
 2. Each round walks one frozen build; state is reset between personas.
 3. Findings are triaged, reproduced and fixed between rounds.
 4. Fresh personas verify. If they hit a new blocker, it's fixed and verified again.
-5. You get the chat summary and `findings.json` (plus `report.html` with the add-on).
+5. You get the chat summary and `findings.json`.
 
 ## Used on
 
@@ -79,14 +79,10 @@ Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of
 **Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
 MCP) and subagents.
 
-**Optional HTML report:** save
-[report-page.md](https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/report-page.md) as
-`docs/personas/report-page.md` in your project, and each run also writes an offline `report.html` (shown above).
-It uses Node if you have it.
-
-```bash
-mkdir -p docs/personas && curl -fsSL -o docs/personas/report-page.md https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/report-page.md
-```
+**Optional HTML report:** the offline `report.html` shown above is a separate page template, not part of the
+plugin. Read it and its instructions on
+[its own page](https://github.com/taltara/dress-rehearsal/blob/readme-assets/report-page.md), and render a run's
+`findings.json` with it when you want one.
 
 ## What's inside
 

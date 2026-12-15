@@ -4,7 +4,7 @@ description: Use when building or changing a user-facing interface or flow (a pa
 license: MIT
 metadata:
   author: Tal Tarablus
-  version: "2.0.6"
+  version: "2.0.7"
 ---
 
 # Dress rehearsal
@@ -46,8 +46,7 @@ users or analytics).
    Missing features and opinions go to the owner. Fix between rounds, never during one.
 6. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
    and verify again. Their results give the verdict.
-7. **Report.** Post the chat summary below, built from `findings.json`. If the project has
-   `docs/personas/report-page.md` (an optional HTML report), also render `report.html` as that file describes.
+7. **Report.** Post the chat summary below, built from `findings.json`.
 
 Other counts, report-only runs, verification details and runs without a browser: [run-modes.md](run-modes.md).
 
@@ -78,7 +77,7 @@ Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · K
 
 **For you to decide:** <D1 question>; <D2 question>
 **Not covered:** <list>
-Findings: <path to findings.json> (and report.html, if rendered)
+Findings: <path to findings.json>
 ```
 
 ## Quick reference

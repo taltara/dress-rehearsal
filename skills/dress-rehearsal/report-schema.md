@@ -1,6 +1,6 @@
 # findings.json
 
-One file per run. The chat summary comes from it, and so does `report.html` when the project has the HTML add-on. Write it as you go: add a finding
+One file per run. The chat summary comes from it. Write it as you go: add a finding
 when a persona reports it, then update its `status` as you reproduce and fix it.
 
 ```json
