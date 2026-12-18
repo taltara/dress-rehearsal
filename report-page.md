@@ -1,7 +1,8 @@
 # Report page template
 
-An optional add-on for the dress-rehearsal skill: an offline HTML view of `findings.json`, with a fix list and
-**Copy as issue** / **Copy fix prompt** on every finding. Save this file as `docs/personas/report-page.md` in your
+An optional add-on for the dress-rehearsal skill: an offline HTML view of `findings.json`. It leads with the verdict,
+what to fix next (each row says where the problem comes from, on screen and in the code) and the ideas most personas
+proposed; every row opens to all its data, with **Copy fix prompt**, and everything else is folded below. Save this file as `docs/personas/report-page.md` in your
 project; the skill renders `report.html` next to each run's `findings.json` when it finds it there.
 
 ## Rendering
@@ -31,232 +32,210 @@ Don't edit or hand-write it: the snippet above copies the block below into `repo
 `findings.json` where the line `{"__FINDINGS__": true}` is.
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Persona run report</title>
+<title>Rehearsal report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1b2333; --muted: #5d6779; --line: #d9dee7; --paper: #eef1f5; --card: #ffffff;
-    --ship: #1f8a5b; --after: #b8700c; --hold: #c2412d; --accent: #4b3fd1;
-    --pass: #1f8a5b; --struggle: #e0a43a; --quit: #c2412d; --skip: #c9cfd9;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #e7ebf2; --muted: #9aa4b5; --line: #2c3546; --paper: #121722; --card: #1a2130;
-      --skip: #3a4456; --accent: #9d94ff; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 6px 0 10px; letter-spacing: -0.01em; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 36px 0 12px; }
-  .meta { color: var(--muted); font-size: 13px; }
-  .top { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
-  .stamp { border: 3px solid currentColor; border-radius: 6px; padding: 10px 16px; text-align: center;
-    transform: rotate(-3deg); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 15px;
-    min-width: 150px; }
-  .stamp small { display: block; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 12px; }
-  .v-ship { color: var(--ship); } .v-ship-after-fixes { color: var(--after); } .v-hold, .v-not-signed-off { color: var(--hold); }
-  .reason { margin: 4px 0 0; max-width: 70ch; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 24px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .stat b { display: block; font-size: 26px; line-height: 1.1; }
-  .stat span { color: var(--muted); font-size: 13px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
-  tr:last-child td { border-bottom: 0; }
-  .funnel td.cell { padding: 6px; text-align: center; }
-  .dot { display: inline-block; width: 100%; min-width: 44px; height: 26px; border-radius: 5px; font-size: 11px;
-    line-height: 26px; color: #fff; font-weight: 600; }
-  .dot.pass { background: var(--pass); } .dot.struggle { background: var(--struggle); color: #3b2a05; }
-  .dot.quit { background: var(--quit); } .dot.skip { background: var(--skip); color: var(--muted); }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
-    padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
-  .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .finding { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
-    border-radius: 10px; margin-bottom: 10px; }
-  .finding.blocker { border-left-color: var(--hold); } .finding.major { border-left-color: var(--after); }
-  .finding summary { list-style: none; cursor: pointer; padding: 12px 16px; display: grid;
-    grid-template-columns: 44px 1fr auto; gap: 12px; align-items: baseline; }
-  .finding summary::-webkit-details-marker { display: none; }
-  .id { font-family: var(--mono); color: var(--muted); font-size: 13px; }
-  .title { font-weight: 600; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .tag { font-size: 11px; border-radius: 4px; padding: 2px 7px; background: var(--paper); color: var(--muted);
-    white-space: nowrap; }
-  .tag.st-fixed, .tag.st-verified { color: var(--ship); } .tag.st-open, .tag.st-reproduced { color: var(--hold); }
-  .finding.st-not-reproduced, .finding.st-artifact { opacity: .65; }
-  .body { padding: 0 16px 16px 72px; }
-  .body dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; margin: 0 0 12px; font-size: 14px; }
-  .body dt { color: var(--muted); }
-  .body dd { margin: 0; }
-  .body ol { margin: 0; padding-left: 18px; }
-  blockquote { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--paper);
-    border-radius: 0 6px 6px 0; font-style: italic; }
-  .shot { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 12px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { font: inherit; font-size: 13px; border-radius: 6px; padding: 6px 12px; cursor: pointer;
-    border: 1px solid var(--accent); background: transparent; color: var(--accent); }
-  .btn:hover { background: var(--accent); color: var(--card); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .empty { color: var(--muted); padding: 12px 0; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
-  footer a { color: inherit; }
-  .copybox { display: block; width: 100%; margin-top: 10px; font: 13px/1.4 var(--mono); background: var(--paper);
-    color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink);
-    color: var(--paper); padding: 8px 14px; border-radius: 6px; font-size: 13px; opacity: 0; transition: opacity .2s; }
-  .toast.on { opacity: 1; }
-  @media (max-width: 640px) {
-    .top { grid-template-columns: 1fr; } .stamp { justify-self: start; }
-    .body { padding-left: 16px; } .finding summary { grid-template-columns: 36px 1fr; }
-    .tags { grid-column: 1 / -1; justify-content: flex-start; }
-  }
-  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
-  @media print { .filters, .actions { display: none; } details { display: block; } }
+:root {
+  --paper: #f4f3f8; --card: #fff; --ink: #191726; --muted: #6e6a82; --hair: #e5e3ee; --spot: #5b3fd6;
+  --red: #d93a3a; --amber: #d98a14; --green: #2f9e6b; --grey: #a5a2b6;
+  --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0f0e17; --card: #18162a; --ink: #eceaf5; --muted: #9d99b4; --hair: #2a2740; --spot: #9d86ff; }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 15px/1.5 var(--body); }
+main { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+@media (max-width: 600px) { main { padding: 24px 14px 60px; } }
+:focus-visible { outline: 2px solid var(--spot); outline-offset: 2px; border-radius: 6px; }
+a { color: var(--spot); }
+
+/* Verdict */
+.top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; color: var(--muted); font: 12.5px var(--mono); }
+.copyall { font: 500 13px var(--body); color: var(--ink); background: var(--card); border: 1px solid var(--hair); border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.verdict { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0 6px; }
+.cue { width: 16px; height: 16px; margin-top: 10px; border-radius: 50%; flex: none; background: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 18%, transparent), 0 0 20px var(--c); }
+h1 { font: 700 clamp(26px, 4vw, 36px)/1.12 var(--display); letter-spacing: -.02em; margin: 0; }
+h1 small { display: block; font: 600 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
+.reason { margin: 0 0 0 30px; color: var(--muted); }
+.tally { margin: 10px 0 0 30px; font-size: 14px; color: var(--muted); }
+.tally b { color: var(--ink); }
+
+h2 { font: 700 20px var(--display); margin: 40px 0 10px; }
+h2 span { font: 13px var(--mono); color: var(--muted); font-weight: 400; margin-left: 6px; }
+
+/* Who saw it */
+.who { display: inline-flex; align-items: center; gap: 3px; flex: none; }
+.pip { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 9px var(--mono); color: #fff; background: var(--p); }
+.pip.off { background: none; color: transparent; box-shadow: inset 0 0 0 1.5px var(--hair); }
+.n { font: 12px var(--mono); color: var(--muted); margin-left: 5px; min-width: 26px; }
+
+/* An issue: one row, opens on tap */
+.list { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; }
+.issue + .issue { border-top: 1px solid var(--hair); }
+.issue > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 13px 16px; }
+.issue > summary::-webkit-details-marker { display: none; }
+.issue > summary:hover { background: color-mix(in srgb, var(--spot) 5%, transparent); }
+.dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; background: var(--sev); }
+.t { font-weight: 600; }
+.src { font: 12.5px/1.5 var(--mono); color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.src b { font-family: var(--body); font-weight: 500; color: var(--ink); }
+.more { padding: 0 16px 16px 38px; display: grid; gap: 12px; font-size: 14px; }
+.what dd .quote { display: block; margin-top: 2px; }
+.what { display: grid; grid-template-columns: 82px 1fr; gap: 4px 12px; }
+.what dt { color: var(--muted); }
+.what dd { margin: 0; }
+.quote { color: var(--muted); font-style: italic; }
+.shot img { max-width: min(100%, 320px); border-radius: 10px; border: 1px solid var(--hair); display: block; }
+.fix { justify-self: start; font: 600 13px var(--body); color: #fff; background: var(--spot); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+@media (max-width: 600px) { .more { padding-left: 38px; } .what { grid-template-columns: 1fr; } }
+
+/* Ideas */
+.idea { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; }
+.acts { display: flex; gap: 14px; align-items: center; font-size: 14px; }
+.issue.idea-d > summary.idea { list-style: none; cursor: pointer; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 16px; }
+.idea-d > summary::-webkit-details-marker { display: none; }
+.idea-d .more { padding-left: 16px; }
+.idea .r { font: 700 16px var(--display); color: var(--spot); }
+.idea .solo { color: var(--muted); }
+
+
+/* Where people got through */
+.grid { display: grid; gap: 3px; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 12px; overflow-x: auto; }
+.grid .h { font-size: 11px; line-height: 1.2; color: var(--muted); align-self: end; padding-bottom: 3px; }
+.grid .p { display: flex; align-items: center; gap: 7px; font-size: 13.5px; white-space: nowrap; }
+.c { height: 24px; border-radius: 5px; display: grid; place-items: center; font: 600 11px var(--mono); }
+.c.pass { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.c.struggle { background: color-mix(in srgb, var(--amber) 20%, transparent); color: var(--amber); }
+.c.quit { background: var(--red); color: #fff; }
+.c.skip { box-shadow: inset 0 0 0 1px var(--hair); color: var(--grey); }
+.key { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+details.rest { margin-top: 36px; border-top: 1px solid var(--hair); }
+details.rest > summary { cursor: pointer; list-style: none; padding: 14px 0; font: 700 17px var(--display); }
+details.rest > summary::-webkit-details-marker { display: none; }
+details.rest > summary::before { content: "+ "; color: var(--spot); }
+details.rest[open] > summary::before { content: "– "; }
+.rest h3 { font: 600 14px var(--body); margin: 18px 0 6px; }
+.rest ul { margin: 0; padding-left: 18px; font-size: 14px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #191726; color: #fff; padding: 8px 15px; border-radius: 999px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+@media print { .copyall, .fix { display: none; } details { display: block; } }
 </style>
 </head>
 <body>
-<main id="app"></main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script id="data" type="application/json">
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="data">
 {"__FINDINGS__": true}
 </script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById("data").textContent);
-  const app = document.getElementById("app");
-  if (D.__FINDINGS__) { app.textContent = "No findings yet: run render.mjs with a findings.json."; return; }
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const run = D.run, panel = D.panel || [], findings = D.findings || [], N = panel.length || 1;
 
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const run = D.run || {}, panel = D.panel || [], findings = D.findings || [];
-  const names = Object.fromEntries(panel.map((p) => [p.id, p.name]));
-  const who = (ids) => (ids || []).map((i) => names[i] ? names[i].split(",")[0] : i).join(", ");
-  const VERDICT = { "ship": "Ship", "ship-after-fixes": "Ship after fixes", "hold": "Hold", "not-signed-off": "Not signed off" };
-  const SEV = { blocker: 0, major: 1, minor: 2 };
-  const verify = panel.filter((p) => p.round === "verify");
-  const reached = panel.filter((p) => p.goal_reached === true).length;
-  const verifyReached = verify.filter((p) => p.goal_reached === true).length;
-  const assumed = panel.filter((p) => p.basis !== "sourced").length;
-  const bt = D.backtest || [];
-  const caught = bt.filter((k) => (k.caught_by || []).length).length;
-  const openBlockers = findings.filter((f) => f.severity === "blocker" && !["fixed", "verified", "not-reproduced", "artifact", "owner"].includes(f.status)).length;
+  // One colour and two letters per persona, the same everywhere.
+  const HUES = ["#5b3fd6", "#c2410c", "#0e7490", "#be185d", "#4d7c0f", "#a16207", "#1d4ed8", "#7c2d12"];
+  const P = Object.fromEntries(panel.map((p, i) => [p.id, { color: HUES[i % HUES.length], first: p.name.split(",")[0], init: p.name.slice(0, 2).toUpperCase() }]));
+  const who = (ids, all = true) => `<span class="who" title="${ids.map((i) => P[i]?.first).join(", ")}">${panel.filter((p) => all || ids.includes(p.id)).map((p) =>
+    `<span class="pip ${ids.includes(p.id) ? "" : "off"}" style="--p:${P[p.id].color}">${P[p.id].init}</span>`).join("")}${all ? `<span class="n">${ids.length}/${N}</span>` : ""}</span>`;
 
-  const issueText = (f) => [
-    `## ${f.title}`, "",
-    `**Type:** ${f.type} · **Severity:** ${f.severity} · **Seen by:** ${f.seen_by?.length || 0} persona(s) · **Evidence:** ${f.evidence}`,
-    f.where ? `**Where:** ${f.where}` : "", "",
-    f.repro?.length ? "### Steps\n" + f.repro.map((s, i) => `${i + 1}. ${s}`).join("\n") : "",
-    f.expected ? `\n**Expected:** ${f.expected}` : "", f.actual ? `**Actual:** ${f.actual}` : "",
-    f.quote ? `\n> ${f.quote}` : "", f.fix_hint ? `\n**Suggested fix:** ${f.fix_hint}` : "",
-    `\n_From a persona run on ${run.product || "the product"} (${run.date || ""}). Simulated users: reproduce before fixing._`,
-  ].filter(Boolean).join("\n");
-  const promptText = (f) => [
-    `Fix this usability finding from a persona run on ${run.product || "the product"} (${run.flow || ""}).`,
-    `Finding ${f.id}: ${f.title} (${f.type}, ${f.severity}).`,
-    f.where ? `Where: ${f.where}.` : "",
-    f.repro?.length ? `Reproduce it first: ${f.repro.map((s, i) => `(${i + 1}) ${s}`).join(" ")}.` : "",
-    f.expected ? `Expected: ${f.expected}. Actual: ${f.actual || "see above"}.` : "",
-    f.fix_hint ? `Suggested direction: ${f.fix_hint}.` : "",
-    "If you can't reproduce it, stop and say so instead of changing code. Keep the change to this finding, then check it in the browser.",
-  ].filter(Boolean).join("\n");
+  const names = (ids) => ids.map((i) => P[i]?.first ?? i).join(", ");
+  const TYPE = { defect: "Defect", friction: "Friction", missing: "Missing feature", opinion: "Opinion" };
+  const STATUS = { open: "open", reproduced: "reproduced", "not-reproduced": "not reproduced", artifact: "test artifact", fixed: "fixed, not verified yet", verified: "fixed and verified", owner: "your call" };
+  const SEV = { blocker: [0, "var(--red)"], major: [1, "var(--amber)"], minor: [2, "var(--grey)"] };
+  const VERDICT = { ship: ["Ship", "var(--green)"], "ship-after-fixes": ["Ship after fixes", "var(--amber)"], hold: ["Hold", "var(--red)"], "not-signed-off": ["Not signed off", "var(--grey)"] };
+  const done = (f) => ["fixed", "verified"].includes(f.status);
+  const out = (f) => ["artifact", "not-reproduced"].includes(f.status);
+  const real = findings.filter((f) => !out(f)).sort((a, b) => SEV[a.severity][0] - SEV[b.severity][0] || b.seen_by.length - a.seen_by.length);
+  const next = real.filter((f) => f.severity !== "minor" && !done(f) && f.status !== "owner");
+  const smaller = real.filter((f) => !next.includes(f) && f.status !== "owner");
 
-  const toast = (msg) => { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); };
-  const copy = async (text, msg, btn) => {
-    try { await navigator.clipboard.writeText(text); toast(msg); return; } catch {}
-    const ta = document.createElement("textarea");
-    ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand && document.execCommand("copy");
-    ta.remove();
-    if (ok) { toast(msg); return; }
-    const box = document.createElement("textarea");
-    box.className = "copybox"; box.value = text; box.rows = 8; box.setAttribute("aria-label", "Text to copy");
-    btn.closest(".body").appendChild(box); box.focus(); box.select();
-    toast("Couldn't copy: select the text below");
-  };
+  // Where it comes from: the screen, and the file when the runner found it.
+  const source = (f) => { const c = f.code?.[0], more = (f.code?.length ?? 0) - 1;
+    return [f.where ? `<b>${esc(f.where)}</b>` : "", c ? `${esc(c.file.split("/").pop())}:${c.line}${more > 0 ? ` +${more}` : ""}` : ""].filter(Boolean).join(" · "); };
+  const issue = (f) => `<details class="issue" id="${f.id}" style="--sev:${SEV[f.severity][1]}">
+    <summary><span class="dot" title="${f.severity}"></span><div><div class="t">${esc(f.title)}</div><div class="src">${source(f)}</div></div><span class="n">${f.seen_by.length} of ${N}</span></summary>
+    <div class="more">
+      <dl class="what"><dt>Happens</dt><dd>${esc(f.actual)}</dd><dt>Should</dt><dd>${esc(f.expected)}</dd>
+        ${f.repro?.length ? `<dt>Steps</dt><dd>${f.repro.map(esc).join(" → ")}</dd>` : ""}
+        ${(f.code || []).length ? `<dt>Code</dt><dd class="src">${f.code.map((c) => `${esc(c.file)}:${c.line}${c.element ? ` · ${esc(c.element)}` : ""}`).join("<br>")}</dd>` : ""}
+        <dt>Hit by</dt><dd>${esc(names(f.seen_by))}${f.quote ? ` <span class="quote">“${esc(f.quote)}”</span>` : ""}</dd>
+        <dt>Kind</dt><dd>${f.severity} · ${TYPE[f.type] ?? f.type} · ${STATUS[f.status] ?? f.status}${f.size ? ` · size ${f.size}` : ""} · ${f.id}</dd>
+        ${f.fix_hint && f.fix_hint !== "-" ? `<dt>Suggested</dt><dd>${esc(f.fix_hint)}</dd>` : ""}</dl>
+      ${f.screenshot ? `<a class="shot" href="${esc(f.screenshot)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(f.screenshot)}" alt="Screenshot for ${f.id}"></a>` : ""}
+      ${f.fix_prompt ? `<button class="fix" data-copy="${esc(f.fix_prompt)}">Copy fix prompt</button>` : ""}
+    </div></details>`;
 
-  const steps = D.funnel?.steps || [];
-  const funnel = steps.length ? `
-    <h2>Where people got through</h2>
-    <div class="card"><table class="funnel"><thead><tr><th>Persona</th>${steps.map((s) => `<th>${esc(s)}</th>`).join("")}</tr></thead>
-    <tbody>${panel.map((p) => `<tr><td>${esc(p.name)}</td>${(D.funnel.results?.[p.id] || []).map((r) => `<td class="cell"><span class="dot ${esc(r)}">${esc(r)}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  // Ideas and the owner's decisions are one list: what to consider, most agreed-on first.
+  const ideas = [...(D.ideas || []).map((x) => ({ title: x.title, by: x.raised_by, solves: x.solves || [], kind: x.kind, moment: x.moment, quote: x.quote })),
+    // Missing features and opinions are the owner's call too; each shows once, as an idea or as itself.
+    ...real.filter((f) => f.status === "owner" && !(D.ideas || []).some((x) => (x.solves || []).includes(f.id))).map((f) => ({ title: f.title, by: f.seen_by, solves: [f.id], kind: TYPE[f.type], moment: f.where, quote: f.quote }))]
+    .sort((a, b) => b.by.length - a.by.length || b.solves.length - a.solves.length);
 
-  const types = ["all", "defect", "friction", "missing", "opinion"];
-  app.innerHTML = `
-    <div class="top">
-      <div>
-        <div class="meta">${esc(run.product)} · ${esc(run.flow)} · ${esc(run.date)}${run.build ? " · build " + esc(run.build) : ""}${run.tier ? " · " + esc(run.tier) : ""}</div>
-        <h1>${esc(run.headline || "Persona run")}</h1>
-        <p class="reason">${esc(run.verdict_reason)}</p>
-      </div>
-      <div class="stamp v-${esc(run.verdict)}">${esc(VERDICT[run.verdict] || run.verdict || "No verdict")}<small>verdict</small></div>
+  const ideaRow = (x) => `<details class="issue idea-d"><summary class="idea"><div>${esc(x.title)}</div><span class="n">${x.by.length} of ${N}</span></summary>
+    <div class="more"><dl class="what"><dt>Proposed by</dt><dd>${esc(names(x.by))}</dd>
+      ${x.moment ? `<dt>When</dt><dd>${esc(x.moment)}${x.quote ? ` <span class="quote">“${esc(x.quote)}”</span>` : ""}</dd>` : ""}
+      ${x.kind ? `<dt>Kind</dt><dd>${esc(x.kind)}</dd>` : ""}
+      ${x.solves.length ? `<dt>Solves</dt><dd>${x.solves.map((id) => `<a href="#${id}">${esc(findings.find((f) => f.id === id)?.title ?? id)}</a>`).join("<br>")}</dd>` : ""}</dl></div></details>`;
+  const [vLabel, vColor] = VERDICT[run.verdict] ?? [run.verdict, "var(--grey)"];
+  const reached = panel.filter((p) => p.goal_reached).length;
+  const bt = D.backtest || [], caught = bt.filter((b) => b.caught_by.length).length;
+  const steps = D.funnel?.steps ?? [], res = D.funnel?.results ?? {};
+  const MARK = { pass: "✓", struggle: "~", quit: "✕", skip: "" };
+  const date = new Date(run.date + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  const list = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+
+  document.getElementById("main").innerHTML = `
+    <div class="top"><span>${esc(run.product)} · ${date}</span><button class="copyall" id="all">Copy all fixes</button></div>
+    <div class="verdict" style="--c:${vColor}"><span class="cue"></span><h1><small>${vLabel}</small>${esc(run.headline)}</h1></div>
+    <p class="tally"><b>${reached} of ${panel.length}</b> reached the goal · <b>${next.length}</b> to fix</p>
+
+    <h2>Fix next <span>${next.length}</span></h2>
+    <div class="list">${next.map(issue).join("") || `<p style="padding:14px 16px;margin:0">Nothing major is open.</p>`}</div>
+
+    ${ideas.length ? `<h2>Top ideas</h2><div class="list">${ideas.slice(0, 5).map(ideaRow).join("")}</div>` : ""}
+
+    <details class="rest"><summary>Everything else</summary>
+      ${ideas.length > 5 ? `<h3>More ideas (${ideas.length - 5})</h3><div class="list">${ideas.slice(5).map(ideaRow).join("")}</div>` : ""}
+      <h3>Where people got through</h3>
+    <div class="grid" style="grid-template-columns:auto repeat(${steps.length}, minmax(46px, 1fr))">
+      <div></div>${steps.map((s) => `<div class="h">${esc(s)}</div>`).join("")}
+      ${panel.map((p) => `<div class="p" title="${esc(p.name)} · ${esc(p.device)} · ${esc(p.attitude)}">${who([p.id], false)}${esc(P[p.id].first)}</div>${(res[p.id] || []).map((r, i) =>
+        `<div class="c ${r}" title="${esc(steps[i])}: ${r}">${MARK[r] ?? ""}</div>`).join("")}`).join("")}
     </div>
-    <div class="stats">
-      <div class="stat"><b>${panel.length}</b><span>personas${verify.length ? `, ${verify.length} on the final build` : ""}</span></div>
-      <div class="stat"><b>${reached}/${panel.length}</b><span>reached the goal${verify.length ? `; ${verifyReached}/${verify.length} on the final build` : ""}</span></div>
-      ${bt.length ? `<div class="stat"><b>${caught}/${bt.length}</b><span>known issues the panel caught</span></div>` : ""}
-      <div class="stat"><b>${openBlockers}</b><span>open blockers</span></div>
-    </div>
-    ${funnel}
-    <h2>Fix list</h2>
-    <div class="filters" role="group" aria-label="Filter findings">${types.map((t) => `<button class="chip" data-type="${t}" aria-pressed="${t === "all"}">${t === "all" ? "All" : t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div>
-    <div id="list"></div>
-    ${(D.decisions || []).length ? `<h2>For the owner to decide</h2><div class="card"><table><thead><tr><th>Question</th><th>Raised by</th><th>Why it matters</th></tr></thead><tbody>${D.decisions.map((d) => `<tr><td>${esc(d.question)}</td><td>${esc(who(d.raised_by))}</td><td>${esc(d.why)}</td></tr>`).join("")}</tbody></table></div>` : ""}
-    ${bt.length ? `<h2>Back-test: known issues, not told to the panel</h2><div class="card"><table><thead><tr><th>Known issue</th><th>Caught by</th></tr></thead><tbody>${bt.map((k) => `<tr><td>${esc(k.title)}</td><td>${(k.caught_by || []).length ? esc(who(k.caught_by)) : "<em>missed</em>"}</td></tr>`).join("")}</tbody></table></div>` : ""}
-    <h2>The panel</h2>
-    <div class="card"><table><thead><tr><th>Persona</th><th>Device · input · language</th><th>Attitude</th><th>Disruptions</th><th>Round</th><th>Goal</th><th>Steps</th><th>Score</th><th>Quit at</th></tr></thead>
-    <tbody>${panel.map((p) => `<tr><td>${esc(p.name)}${p.basis === "sourced" ? " <span class=\"tag\">sourced</span>" : ""}</td><td>${esc([p.device, p.input, p.language].filter(Boolean).join(" · "))}</td><td>${esc(p.attitude)}${p.returning ? " · returning" : ""}</td><td>${esc((p.disruptions || []).join(", "))}</td><td>${esc(p.round)}</td><td>${p.goal_reached === true ? "Reached" : p.goal_reached === false ? "Not reached" : "–"}</td><td>${p.steps ?? "–"}</td><td>${p.score ?? "–"}</td><td>${esc(p.quit_point || "–")}</td></tr>`).join("")}</tbody></table></div>
-    ${(D.working || []).length ? `<h2>What worked</h2><ul>${D.working.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-    ${(D.not_covered || []).length ? `<h2>Not covered</h2><p>${D.not_covered.map(esc).join(" · ")}</p>` : ""}
-    <footer>${run.cost ? esc(run.cost) + ". " : ""}Simulated personas (${assumed} of ${panel.length} built on assumptions, not user data): each finding is a lead to reproduce, not user research. Made with <a href="https://github.com/taltara/dress-rehearsal">dress-rehearsal</a>.</footer>`;
+    <div class="key">✓ passed · ~ struggled · ✕ quit · empty: didn't get there</div>
+      ${run.verdict_reason ? `<h3>Why ${vLabel.toLowerCase()}</h3><p style="margin:0;font-size:14px">${esc(run.verdict_reason)}</p>` : ""}
+      ${smaller.length ? `<h3>Smaller fixes (${smaller.length})</h3><div class="list">${smaller.map(issue).join("")}</div>` : ""}
+      ${bt.length ? `<h3>Known issues we didn't tell the panel: caught ${caught} of ${bt.length}</h3>${list(bt.map((b) => `${esc(b.title)}: ${b.caught_by.length ? b.caught_by.map((i) => P[i]?.first).join(", ") : "<em>missed</em>"}`))}` : ""}
+      ${findings.filter(out).length ? `<h3>Ruled out</h3>${list(findings.filter(out).map((f) => `${esc(f.title)}: ${esc(f.actual)}`))}` : ""}
+      <h3>Who was on the panel</h3>${list(panel.map((p) => `<b>${esc(p.name)}</b>: ${esc(p.device)}, ${esc(p.input)}, ${esc(p.attitude)}. ${p.goal_reached ? "Reached the goal" : "Didn't reach the goal"} in ${p.steps} steps.`))}
+      ${(D.working || []).length ? `<h3>What worked</h3>${list(D.working.map(esc))}` : ""}
+      ${(D.not_covered || []).length ? `<h3>Not covered</h3>${list(D.not_covered.map(esc))}` : ""}
+    </details>
+    <footer>${panel.length} simulated personas, not real users: each finding is a lead to check. ${esc(run.cost ?? "")}. Made with Dress rehearsal.</footer>`;
 
-  const list = document.getElementById("list");
-  const draw = (type) => {
-    const rows = findings.filter((f) => type === "all" || f.type === type)
-      .sort((a, b) => (SEV[a.severity] ?? 3) - (SEV[b.severity] ?? 3) || (b.seen_by?.length || 0) - (a.seen_by?.length || 0));
-    list.innerHTML = rows.length ? rows.map((f) => `
-      <details class="finding ${esc(f.severity)} st-${esc(f.status)}">
-        <summary><span class="id">${esc(f.id)}</span><span class="title">${esc(f.title)}</span>
-          <span class="tags"><span class="tag">${esc(f.severity)}</span><span class="tag">${esc(f.type)}</span><span class="tag">${(f.seen_by?.length || 0) === 1 ? "seen once" : "seen by " + (f.seen_by?.length || 0)}</span><span class="tag">${esc(f.evidence)}</span>${f.size ? `<span class="tag">size ${esc(f.size)}</span>` : ""}<span class="tag st-${esc(f.status)}">${esc(f.status)}</span></span></summary>
-        <div class="body">
-          ${f.quote ? `<blockquote>${esc(f.quote)}</blockquote>` : ""}
-          <dl>
-            ${f.where ? `<dt>Where</dt><dd>${esc(f.where)}</dd>` : ""}
-            <dt>Seen by</dt><dd>${esc(who(f.seen_by))}</dd>
-            ${f.repro?.length ? `<dt>Steps</dt><dd><ol>${f.repro.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></dd>` : ""}
-            ${f.expected ? `<dt>Expected</dt><dd>${esc(f.expected)}</dd>` : ""}
-            ${f.actual ? `<dt>Actual</dt><dd>${esc(f.actual)}</dd>` : ""}
-            ${f.fix_hint ? `<dt>Fix</dt><dd>${esc(f.fix_hint)}</dd>` : ""}
-          </dl>
-          ${f.screenshot ? `<img class="shot" src="${esc(f.screenshot)}" alt="Screenshot for ${esc(f.id)}" loading="lazy">` : ""}
-          <div class="actions">
-            <button class="btn" data-copy="issue" data-id="${esc(f.id)}">Copy as issue</button>
-            ${f.owner_decision ? "" : `<button class="btn" data-copy="prompt" data-id="${esc(f.id)}">Copy fix prompt</button>`}
-          </div>
-        </div>
-      </details>`).join("") : `<p class="empty">No findings of this type.</p>`;
-  };
-  draw("all");
-  document.querySelector(".filters").addEventListener("click", (e) => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
-    draw(b.dataset.type);
-  });
-  list.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-copy]"); if (!b) return;
-    const f = findings.find((x) => x.id === b.dataset.id);
-    b.dataset.copy === "issue" ? copy(issueText(f), "Issue copied", b) : copy(promptText(f), "Fix prompt copied", b);
-  });
-  document.title = `${VERDICT[run.verdict] || "Report"} · ${run.product || "Persona run"}: ${run.flow || ""}`;
+  const toast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); };
+  const copy = (s, m) => navigator.clipboard?.writeText(s).then(() => toast(m), () => toast("Couldn't copy"));
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "Fix prompt copied"); });
+  document.getElementById("all").onclick = () => copy(real.filter((f) => !done(f) && f.status !== "owner").map((f) =>
+    `- [ ] ${f.title} (${f.severity}, ${f.seen_by.length}/${N} personas)${f.code?.length ? ` · ${f.code[0].file}:${f.code[0].line}` : ""}`).join("\n"), "All fixes copied");
+  const openHash = () => { const el = document.getElementById(location.hash.slice(1)); if (el?.matches("details")) { el.open = true; el.closest("details.rest")?.setAttribute("open", ""); } };
+  addEventListener("hashchange", openHash); openHash();
+  // The most serious issue starts open.
+  document.querySelector(".issue:not(.idea-d)")?.setAttribute("open", "");
 })();
 </script>
 </body>
