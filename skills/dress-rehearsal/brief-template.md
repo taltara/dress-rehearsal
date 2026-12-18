@@ -61,7 +61,7 @@ Done when: <the observable finish line, e.g. "a plan for session 1 is on screen"
 7. **What worked** (brief).
 8. **Not tested**, and why.
 Answer in the findings shape (report-schema.md: your panel entry, funnel row, findings and ideas) so the runner can
-merge it as is.
+merge it as is. If the driver can save a report, hand it in that way too.
 Don't edit files. Say what state you left the browser in (page, signed in or not); the runner resets it.
 ```
 

@@ -51,8 +51,10 @@ receipts:
 | Full | 12 in three rounds + 2 to verify | Launch, onboarding, money, health |
 
 1. The agent proposes the cast, each persona's goal and the known issues to withhold. You agree.
-2. Each round walks one frozen build; state is reset between personas.
-3. Findings are triaged, reproduced and fixed between rounds.
+2. Each round walks one frozen build. Personas run in the background, in parallel waves of up to four, each in its own
+   clean browser.
+3. Findings and ideas are merged and ranked by how many personas hit or proposed them on their own. Each finding is
+   reproduced, pointed at the code that causes it, and fixed between rounds.
 4. Fresh personas verify. If they hit a new blocker, it's fixed and verified again.
 5. You get the chat summary and `findings.json`.
 
@@ -79,8 +81,13 @@ Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of
 **Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
 MCP) and subagents.
 
-**Optional HTML report:** the offline `report.html` shown above is a separate page template, not part of the
-plugin. Read it and its instructions on
+**Recommended: the persona driver.** [dress-rehearsal-driver](https://github.com/taltara/dress-rehearsal-driver) gives
+every persona its own isolated browser through one shell command: short change-only answers, no missed toasts, and a
+replayable log of every step. It's what lets personas run in parallel, and it works with any agent that can run a
+shell command.
+
+**Optional HTML report:** the offline `report.html` (the verdict, what to fix next and where it comes from, the ideas
+most personas proposed, every row opening to all its data) is a separate page template, not part of the plugin. Read it and its instructions on
 [its own page](https://github.com/taltara/dress-rehearsal/blob/readme-assets/report-page.md), and render a run's
 `findings.json` with it when you want one.
 

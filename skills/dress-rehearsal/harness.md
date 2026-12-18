@@ -34,7 +34,8 @@ own browser context, driven by a small local driver the persona controls with on
 - after each action, return what changed on the page rather than the whole page, plus every brief message (toasts,
   alerts, dialogs, console errors) since the last look, so short confirmations aren't missed;
 - accept several actions in one call;
-- record each persona's actions, so the runner can replay one to reproduce a finding.
+- record each persona's actions, so the runner can replay one to reproduce a finding;
+- let the persona hand in its final report as a file next to its log, so the runner merges files, not chat.
 
 The Dress rehearsal driver, a companion package named in the README, does all of this. Describe its commands once,
 in the shared part of the briefs. Even when the in-app browser works, a driver like this is what lets personas run in
@@ -75,6 +76,7 @@ development host and recorded in the seed file. If neither is possible, list sig
 | A date or "today" looks wrong | The persona moved the clock with a snippet | Re-read the snippet; compare with the stored state |
 | Signed in as someone else | State left from an earlier run | Redo the reset above |
 | "Nothing happened" after an action | A short-lived message came and went between looks, or sat low on a small screen | Check the screenshot taken right after the action; brief personas to look again straight after acting |
+| Can't sign back in after signing out | A sign-in link that carried a session: signing out ends that session, so the reused link is dead | Give the persona a fresh link per sign-in, or test credentials |
 | Numbers or labels don't fit the persona's world | Stand-in data or labels that don't match the persona's story | Compare with what you seeded in the stand-in |
 
 ## Time travel
