@@ -19,8 +19,11 @@ Only `seen` and `code` findings count toward the verdict.
 
 1. Is it a harness artifact? Check harness.md's table. If so, mark it `artifact` with the reason.
 2. Reproduce it yourself on a clean state. If you can't, mark it `not-reproduced` and move on.
-3. Merge duplicates into one finding with every persona in `seen_by`.
-4. Size it: S under an hour, M about a day, L more.
+3. Merge duplicates into one finding with every persona in `seen_by`, and the same for ideas in `raised_by`.
+   Agreement ranks them: findings by severity, then by how many personas hit them; ideas by how many proposed them,
+   then by how many findings they'd solve. One persona's item stays, ranked last.
+4. Where you reproduced it, add `code` (file, line, element) and a `fix_prompt` someone can paste as is.
+5. Size it: S under an hour, M about a day, L more.
 
 ## Written report (when the owner wants one in the repository)
 

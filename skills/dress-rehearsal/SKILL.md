@@ -40,13 +40,19 @@ users or analytics).
    goals, the tier and which personas run together; start when they agree, or right away if they already said to go
    ahead.
 2. **Brief.** One brief per persona from [brief-template.md](brief-template.md). Run its checklist.
-3. **Run a round.** A round is a set of personas on one frozen build. Reset state before each persona
-   ([harness.md](harness.md)). Run in parallel only with isolated browsers; otherwise one at a time.
-4. **Triage** ([report-template.md](report-template.md)). Add every finding to `findings.json` ([report-schema.md](report-schema.md)) as defect, friction,
-   missing or opinion. Mark harness artifacts as `artifact` with the reason.
-5. **Reproduce, then fix.** Reproduce each defect and friction finding yourself first; what you can't reproduce is
-   marked `not-reproduced` and left alone. Fix defects, and friction seen by two or more or named as a quit point.
-   Missing features and opinions go to the owner. Fix between rounds, never during one.
+3. **Run a round.** A round is a set of personas on one frozen build. By default each persona runs as its own
+   background worker (a subagent, task or process, whatever your agent has), in parallel, in waves of at most four,
+   each wave grouped by the accounts and app-wide settings its personas need. Reset state before each persona
+   ([harness.md](harness.md)). Run one at a time only when browsers can't be isolated.
+4. **Triage** ([report-template.md](report-template.md)). Personas report in the findings shape, so merging is
+   matching, not rewriting. Add every finding to `findings.json` ([report-schema.md](report-schema.md)) as defect,
+   friction, missing or opinion, and every idea to `ideas`. When personas hit or propose the same thing on their own,
+   merge them and list each one: agreement is the ranking. Mark harness artifacts as `artifact` with the reason.
+5. **Reproduce, then fix.** Reproduce each defect and friction finding yourself first (replay the persona's recorded
+   steps where the driver keeps them); what you can't reproduce is marked `not-reproduced` and left alone. As you
+   reproduce, add where it lives in the code (file, line, element) and a fix prompt. Fix defects, and friction seen
+   by two or more or named as a quit point. Missing features, opinions and ideas go to the owner. Fix between rounds,
+   never during one.
 6. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
    and verify again. Their results give the verdict.
 7. **Report.** Post the chat summary below, built from `findings.json`.
@@ -78,6 +84,7 @@ Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · K
 1. <id> <title> · <severity> <type> · seen by <n> · size <S/M/L> · <status>
    (up to 5, open first, then fixed but not verified)
 
+**Top ideas** (by how many personas proposed them): <I1 title> (<n>/<N>); <I2 title> (<n>/<N>)
 **For you to decide:** <D1 question>; <D2 question>
 **Not covered:** <list>
 Findings: <path to findings.json>
@@ -92,6 +99,8 @@ Findings: <path to findings.json>
 | Withhold known issues (back-test) | It tells you how much a clean result is worth |
 | Give every setup snippet in full | A brief that promises a snippet it doesn't contain produces a skipped step |
 | Force "why I'd leave" before suggestions | Reasons to leave are the finding; suggestions are cheap |
+| Rank findings and ideas by agreement | What several different personas hit or propose on their own is the strongest signal |
+| Point each reproduced finding at the code | The fix starts where the problem lives, not with a search |
 | Write `findings.json` as you go, render the report | Hand-written reports drift from what was found |
 | Save the cast | Rerun the same panel after the next change as a regression suite |
 

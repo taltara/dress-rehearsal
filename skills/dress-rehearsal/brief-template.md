@@ -55,8 +55,13 @@ Done when: <the observable finish line, e.g. "a plan for session 1 is on screen"
 5. **Findings**, each as: title; where; the steps that lead to it; expected and actual; your words in the moment
    (one short quote); type (defect / friction / missing feature / content opinion); severity (blocker / major /
    minor); a fix suggestion; a screenshot name if you took one.
-6. **What worked** (brief).
-7. **Not tested**, and why.
+6. **Ideas**: features, layout, design or wording that would have helped this person, each with the moment that
+   prompted it and the kind (feature / layout / design / copy). Only after the findings, and only ideas this person
+   would actually want.
+7. **What worked** (brief).
+8. **Not tested**, and why.
+Answer in the findings shape (report-schema.md: your panel entry, funnel row, findings and ideas) so the runner can
+merge it as is.
 Don't edit files. Say what state you left the browser in (page, signed in or not); the runner resets it.
 ```
 

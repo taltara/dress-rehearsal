@@ -1,5 +1,10 @@
 # Cast and scenarios
 
+## An optional expert seat
+
+Besides the panel, one expert (a designer, or someone who knows the subject) can walk the same flow for ideas and
+scrutiny. Keep the expert out of the panel's numbers: goals reached, the back-test and the verdict come from users.
+
 ## Pick a tier
 
 A **round** is a set of personas on one frozen build. Fixes go in between rounds, never during one. The
@@ -90,6 +95,7 @@ docs/personas/
   calibration.md               # back-test hit rate per run
   <flow>/briefs/P1.md          # the brief as sent
   <flow>/<date>/findings.json  # report-schema.md
+  <flow>/setup.md              # stand-ins, the reset script, which personas run together
 ```
 
 Rerun the cast against each release candidate. A finding that comes back is a regression; one that disappears is a

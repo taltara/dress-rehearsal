@@ -33,8 +33,14 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
       "repro": ["Create an invoice and leave without sending", "Open /invoices again"],
       "expected": "The draft is listed", "actual": "Only sent invoices show until Drafts is picked under Filter",
       "screenshot": "shots/F1.png", "status": "fixed", "size": "S",
-      "fix_hint": "List drafts by default, labelled Draft", "owner_decision": false
+      "fix_hint": "List drafts by default, labelled Draft", "owner_decision": false,
+      "code": [{ "file": "src/invoices/List.tsx", "line": 42, "element": "Drafts filter" }],
+      "fix_prompt": "In src/invoices/List.tsx:42 (Drafts filter): list drafts by default, labelled Draft. Add a test."
     }
+  ],
+  "ideas": [
+    { "id": "I1", "title": "Save a draft automatically when leaving", "kind": "feature", "raised_by": ["P1", "P3"],
+      "solves": ["F1"], "moment": "Leaving the invoice half-done", "quote": "I'd want it to just keep my draft." }
   ],
   "decisions": [
     { "id": "D1", "question": "Add recurring invoices?", "raised_by": ["P1"], "why": "Two personas bill monthly" }
@@ -63,7 +69,15 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 | `findings[].evidence` | `seen` (on screen, screenshot), `code` (traced in code), `inferred` (reasoned, not seen) |
 | `findings[].status` | `open`, `reproduced`, `not-reproduced`, `artifact` (caused by the test setup), `fixed`, `verified`, `owner` |
 | `findings[].size` | `S` (under an hour), `M` (a day), `L` (more) |
+| `findings[].code` | where it lives, added by the runner while reproducing: `file`, `line`, `element`; optional |
+| `findings[].fix_prompt` | a prompt someone can paste to fix it, with the code location and a test; optional |
+| `ideas[].kind` | `feature`, `layout`, `design`, `copy` |
+| `ideas[].raised_by` | every persona who proposed it on their own; the ranking counts them |
+| `ideas[].solves` | finding IDs it would solve, if any |
 
 - `missing` and `opinion` findings get `"status": "owner"` and `"owner_decision": true`, and go in `decisions` too.
 - `not-reproduced` and `artifact` findings stay in the file with a note in `actual`, so nobody chases them again.
 - A finding with one entry in `seen_by` is shown as "seen once".
+- Ranking: findings by severity, then by how many personas are in `seen_by`; ideas by how many are in `raised_by`, then
+  by how many findings they solve.
+- Ideas always go to the owner, like decisions; they are never built automatically.

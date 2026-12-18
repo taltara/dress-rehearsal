@@ -30,9 +30,15 @@ own browser context, driven by a small local driver the persona controls with on
 - act by role and accessible name, not by coordinates: click or tap, fill, select, type, press keys;
 - press and hold, for hold-to-confirm controls;
 - keep a second tab for "goes to another app and comes back", without reloading the first;
-- take screenshots for evidence, and quit.
+- take screenshots for evidence, and quit;
+- after each action, return what changed on the page rather than the whole page, plus every brief message (toasts,
+  alerts, dialogs, console errors) since the last look, so short confirmations aren't missed;
+- accept several actions in one call;
+- record each persona's actions, so the runner can replay one to reproduce a finding.
 
-Describe its commands once, in the shared part of the briefs.
+The Dress rehearsal driver, a companion package named in the README, does all of this. Describe its commands once,
+in the shared part of the briefs. Even when the in-app browser works, a driver like this is what lets personas run in
+parallel.
 
 ## Stand-ins for outside services
 
