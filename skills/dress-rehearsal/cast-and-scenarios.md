@@ -76,8 +76,9 @@ findings; a return visit is staged and observed.
 
 Before the first round, list two to five issues you already know about and haven't fixed. Don't tell the personas.
 Pick the cast and probes from the quotas and the flow, not from the known issues: a probe aimed at a known issue
-doesn't count as a catch. A caught known issue stays in `backtest`, not in `findings`. The report counts how many the
-panel caught. A panel that misses known issues makes a clean result worth less, and
+doesn't count as a catch. If a disruption from the deck lands on a known issue (a reload that loses state, for
+example), it counts, but note that it was caught through that disruption. A caught known issue stays in `backtest`,
+not in `findings`. The report counts how many the panel caught. A panel that misses known issues makes a clean result worth less, and
 the verdict says so. Log each run's hit rate in `docs/personas/calibration.md` to see whether panels are getting
 better at this product. If nothing is known, skip it and say so.
 

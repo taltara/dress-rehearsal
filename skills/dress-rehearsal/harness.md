@@ -7,6 +7,8 @@
 3. Check you are signed out: the "who am I" endpoint returns nobody.
 4. Reset the viewport and language to the brief's starting point.
 5. Seed only test data from the project's fixtures. Never real accounts or real personal data.
+6. Reset the server-side state the flow touches: rows earlier personas created, and app-wide switches set back to
+   what this persona's brief expects. Keep it in one reset script you run between personas.
 
 Shared browser profiles keep cookies across runs: skipping this lets one persona land in another's account.
 
@@ -16,11 +18,39 @@ In a shared browser, launch the next persona only after the previous one has rep
 only when each has its own isolated browser (separate Playwright contexts or profiles). Either way, fixes go in
 between rounds, never during one.
 
+Isolation covers the browser only. Personas that need different app-wide settings (a feature switch, a sign-up mode)
+or the same test account still run one at a time. Group them by what they need, and run each group together.
+
+## When the in-app browser can't be used
+
+If the browser tool is unavailable (closed, at its tab limit, or not reachable from subagents), give each persona its
+own browser context, driven by a small local driver the persona controls with one command. The driver must:
+
+- report what is on screen as the accessibility tree, plus the URL and what has keyboard focus;
+- act by role and accessible name, not by coordinates: click or tap, fill, select, type, press keys;
+- press and hold, for hold-to-confirm controls;
+- keep a second tab for "goes to another app and comes back", without reloading the first;
+- take screenshots for evidence, and quit.
+
+Describe its commands once, in the shared part of the briefs.
+
+## Stand-ins for outside services
+
+When the goal depends on another company's service (a game console, a bank, an email inbox), never use real accounts.
+Stage a local stand-in page that does only what the person does there, labelled plainly as a stand-in, and point the
+build at it with a local-only switch that is never committed and is undone when the run ends.
+
+- Copy the real service's labels where you know them; otherwise tell personas the stand-in's labels may differ.
+- Size its data to each persona's story: a persona described as a heavy user needs data to match, or the run reports
+  "the numbers are too low".
+- List the real service's own responses under Not covered.
+
 ## Tools that can't stage a disruption
 
 If the browser tool can't zoom, throttle the network or run a screen reader, approximate it (a narrow viewport with
 large text; the accessibility tree for a screen reader) and say so in the finding, or list it as not covered. Never
-report an approximation as the real thing.
+report an approximation as the real thing. Press-and-hold controls and switching to another app need support from
+the tool too; without it, list them as not covered.
 
 ## Accounts and the user's data
 
@@ -38,6 +68,8 @@ development host and recorded in the seed file. If neither is possible, list sig
 | A tap did nothing on a phone | A coordinate in the wrong frame (screenshot scale) | Find the element by its accessible name and click that |
 | A date or "today" looks wrong | The persona moved the clock with a snippet | Re-read the snippet; compare with the stored state |
 | Signed in as someone else | State left from an earlier run | Redo the reset above |
+| "Nothing happened" after an action | A short-lived message came and went between looks, or sat low on a small screen | Check the screenshot taken right after the action; brief personas to look again straight after acting |
+| Numbers or labels don't fit the persona's world | Stand-in data or labels that don't match the persona's story | Compare with what you seeded in the stand-in |
 
 ## Time travel
 

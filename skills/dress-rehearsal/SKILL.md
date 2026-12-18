@@ -34,8 +34,11 @@ users or analytics).
 
 1. **Plan.** Pick a tier (Quick 4, Standard 8, Full 14 personas) and spread the cast with the quotas and the
    disruption deck ([cast-and-scenarios.md](cast-and-scenarios.md)). Give each persona a goal with an observable
-   finish line. List the known issues for the back-test. Show the owner the cast, the goals and the tier; start when
-   they agree, or right away if they already said to go ahead.
+   finish line. List the known issues for the back-test. For each persona, note what it needs: a test account per
+   role, a stand-in for any outside service the goal touches, and the app-wide settings it needs; personas that need
+   different app-wide settings can't run at the same time ([harness.md](harness.md)). Show the owner the cast, the
+   goals, the tier and which personas run together; start when they agree, or right away if they already said to go
+   ahead.
 2. **Brief.** One brief per persona from [brief-template.md](brief-template.md). Run its checklist.
 3. **Run a round.** A round is a set of personas on one frozen build. Reset state before each persona
    ([harness.md](harness.md)). Run in parallel only with isolated browsers; otherwise one at a time.
