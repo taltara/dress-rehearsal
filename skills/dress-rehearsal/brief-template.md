@@ -21,10 +21,12 @@ Done when: <the observable finish line, e.g. "a plan for session 1 is on screen"
 
 ## Setup (do exactly this first)
 - Use only <the browser tools and tab, or the driver command (harness.md)>. Don't open other sites, and don't read
-  the project's files or source code: a real user only sees the page.
+  the project's files or source code: a real user only sees the page. You may open the screenshots you take yourself,
+  and only those, to judge what you saw.
 - Set the viewport to <W×H> (<preset>), then open <URL> and wait 2 s.
 - <Known harness artifacts, e.g. "the pane may be hidden, which freezes CSS animations: if a page looks half-drawn,
-  wait 2 s and look again before reporting it".>
+  wait 2 s and look again before reporting it". Include anything that reads production-only secrets or config (a
+  health screen will say "not set" locally) and any history the reset bypassed.>
 - <Known gaps that are out of scope, e.g. "the page has no translation yet: report only broken layout, not English text".>
 - Interact like a person: clicks, taps, typing, keys. Run JavaScript only for the snippets below, exactly as given.
 - Look again straight after each action: confirmations can be brief.
@@ -72,7 +74,9 @@ Don't edit files. Say what state you left the browser in (page, signed in or not
 - [ ] Known issues for the back-test are not mentioned anywhere in the brief.
 - [ ] Every snippet the probes mention is written out in full and numbered.
 - [ ] Viewport, URL, and the browser tool or driver command are filled in.
-- [ ] Every outside service the goal touches has a stand-in, and its data fits this persona.
+- [ ] Every outside service the goal touches has a stand-in, and its data fits this persona and is consistent.
+- [ ] Sign-in links were made at the start of this wave and haven't been opened.
+- [ ] If the persona can't view screenshots, visual checks (clipping, contrast) are listed under Not covered.
 - [ ] Known artifacts and out-of-scope gaps are named, so they aren't reported.
 - [ ] Each probe is a situation with a question, not an instruction.
 - [ ] The report section asks for evidence and type on every finding.

@@ -8,7 +8,13 @@
 4. Reset the viewport and language to the brief's starting point.
 5. Seed only test data from the project's fixtures. Never real accounts or real personal data.
 6. Reset the server-side state the flow touches: rows earlier personas created, and app-wide switches set back to
-   what this persona's brief expects. Keep it in one reset script you run between personas.
+   what this persona's brief expects. Keep it in one reset script you run between personas. A reset written straight
+   to the database skips the app's own history: if the persona will look at an audit log or activity history, reset
+   through the app's own path, or name the mismatch in the brief's known artifacts.
+7. Sign the persona in before its action log starts, or clear the log after, so a replay starts with the persona's
+   first step, not yours.
+
+Before each wave, check the local stack and every stand-in are up.
 
 Shared browser profiles keep cookies across runs: skipping this lets one persona land in another's account.
 
@@ -20,6 +26,9 @@ between rounds, never during one.
 
 Isolation covers the browser only. Personas that need different app-wide settings (a feature switch, a sign-up mode)
 or the same test account still run one at a time. Group them by what they need, and run each group together.
+
+So a round can take more than one wave: four personas where one needs a switch off run as a wave of three and a wave
+of one, on the same build. The round's time is the sum of its waves.
 
 ## When the in-app browser can't be used
 
@@ -50,6 +59,12 @@ build at it with a local-only switch that is never committed and is undone when 
 - Copy the real service's labels where you know them; otherwise tell personas the stand-in's labels may differ.
 - Size its data to each persona's story: a persona described as a heavy user needs data to match, or the run reports
   "the numbers are too low".
+- Make the data consistent, not just sized: derive every number the app shows from one source in the stand-in (a
+  progress of 1% with no trophies earned reads as a defect, and an expert persona will report it).
+- Spot-check what the app shows from the stand-in before the first wave, and again after any change to the stand-in:
+  a fix to its data can create a new artifact.
+- Stop a stand-in by its own process, never by the port it listens on: other programs (a container proxy, for one)
+  may hold a connection to that port, and stopping them can take the whole local stack down.
 - List the real service's own responses under Not covered.
 
 ## Tools that can't stage a disruption
@@ -66,6 +81,10 @@ other than the build under test. The reset above only clears storage for that on
 only with test accounts: from the project's seed or fixture files, or created on a local
 development host and recorded in the seed file. If neither is possible, list signed-in flows as not covered.
 
+Sign-in links expire and are used up when opened, so make them at the start of the wave that uses them, not when the
+briefs are written; fill them into the briefs last. A persona that signs out and back in (or switches accounts on one
+device) needs a link nobody has opened yet for each sign-in, or test credentials.
+
 ## Harness artifacts to rule out before acting on a finding
 
 | Reported | Possible artifact | How to check |
@@ -78,6 +97,8 @@ development host and recorded in the seed file. If neither is possible, list sig
 | "Nothing happened" after an action | A short-lived message came and went between looks, or sat low on a small screen | Check the screenshot taken right after the action; brief personas to look again straight after acting |
 | Can't sign back in after signing out | A sign-in link that carried a session: signing out ends that session, so the reused link is dead | Give the persona a fresh link per sign-in, or test credentials |
 | Numbers or labels don't fit the persona's world | Stand-in data or labels that don't match the persona's story | Compare with what you seeded in the stand-in |
+| A health or settings screen says something is "not set" or needs attention | The local run lacks production-only secrets or config | Check whether the screen reads production config; name it in the brief's known artifacts |
+| A log or history disagrees with the current state | State reset straight in the database, skipping the app's own history | Compare the reset script with the log; reset through the app next time |
 
 ## Time travel
 

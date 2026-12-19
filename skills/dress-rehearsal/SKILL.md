@@ -42,8 +42,8 @@ users or analytics).
 2. **Brief.** One brief per persona from [brief-template.md](brief-template.md). Run its checklist.
 3. **Run a round.** A round is a set of personas on one frozen build. By default each persona runs as its own
    background worker (a subagent, task or process, whatever your agent has), in parallel, in waves of at most four,
-   each wave grouped by the accounts and app-wide settings its personas need. Reset state before each persona
-   ([harness.md](harness.md)). Run one at a time only when browsers can't be isolated.
+   each wave grouped by the accounts and app-wide settings its personas need, so a round may take several waves.
+   Reset state before each persona ([harness.md](harness.md)). Run one at a time only when browsers can't be isolated.
 4. **Triage** ([report-template.md](report-template.md)). Personas report in the findings shape, so merging is
    matching, not rewriting. Add every finding to `findings.json` ([report-schema.md](report-schema.md)) as defect,
    friction, missing or opinion, and every idea to `ideas`. When personas hit or propose the same thing on their own,
@@ -52,7 +52,8 @@ users or analytics).
    steps where the driver keeps them); what you can't reproduce is marked `not-reproduced` and left alone. As you
    reproduce, add where it lives in the code (file, line, element) and a fix prompt. Fix defects, and friction seen
    by two or more or named as a quit point. Missing features, opinions and ideas go to the owner. Fix between rounds,
-   never during one.
+   never during one, and check each fix yourself in the browser or driver before the next round: unit tests aren't
+   the check for focus, timing or anything a library does after your code runs.
 6. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
    and verify again. Their results give the verdict.
 7. **Report.** Post the chat summary below, built from `findings.json`.
