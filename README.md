@@ -40,6 +40,13 @@ receipts:
   coming back eight days later.
 - **You choose who's on it.** Say the mix when you ask: *"make some of them Xbox players"*, *"all of them not
   technical"*, *"some like this, some like that"*. The panel leans that way, and the report says how each kind of person did.
+- **You see it before it starts.** A short setup, filled in from what you asked for: what they'll do, how many, who's
+  coming. Change it, cancel it, or leave it and it starts by itself after a minute.
+- **Watch it live.** In Claude Code, a panel shows each person's screen, what they're doing and what surprised them, then
+  the verdict.
+- **They say what they expect first.** Before a press that matters, each person says what they think will happen. When
+  something else does, that's a finding, even if they got through.
+- **Fixes stay fixed.** Each verified fix becomes an automated test in your project, seen failing before the fix.
 - **Results you can act on.** One `findings.json` and a short summary in chat with a fix list. The optional HTML
   report (below) adds **Copy as issue** and **Copy fix prompt** to every finding.
 - **Owners decide.** Feature requests and matters of taste go to you as decisions, not into the code.
@@ -52,13 +59,23 @@ receipts:
 | Standard | 6 in two rounds + 2 to verify | A new flow before release |
 | Full | 12 in three rounds + 2 to verify | Launch, onboarding, money, health |
 
-1. The agent proposes the cast, each persona's goal and the known issues to withhold. You agree.
+1. You get the setup with everything filled in. It starts on its own after a minute unless you change or cancel it.
 2. Each round walks one frozen build. Personas run in the background, in parallel waves of up to four, each in its own
    clean browser.
 3. Findings and ideas are merged and ranked by how many personas hit or proposed them on their own. Each finding is
    reproduced, pointed at the code that causes it, and fixed between rounds.
 4. Fresh personas verify. If they hit a new blocker, it's fixed and verified again.
-5. You get the chat summary and `findings.json`.
+5. Verified fixes are kept as automated tests.
+6. You get the chat summary and `findings.json`.
+
+## More ways to use it
+
+- **Check a change:** *"Can people check this before I merge?"* It reads what changed, picks the four people most likely
+  to trip on it, and walks only those screens.
+- **Compare two versions:** *"Which of these two is better?"* The same people walk both, and you see where each version
+  loses them.
+- **Reality check:** *"Here's what users wrote us. How did the rehearsal do?"* It scores the last run against real
+  reports and adds the people it was missing to the next panel.
 
 ## Used on
 
@@ -78,11 +95,15 @@ receipts:
 **Other agents that read Agent Skills**: copy `skills/dress-rehearsal/` into your agent's skills folder. The skill
 itself is plain Markdown; it needs a browser tool and subagents to run.
 
-Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."* Add who you
+Type `/dr` followed by what to test, or just ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."* Add who you
 want on the panel, in your own words: *"Make some of them first-time buyers and a couple who aren't technical."*
 
 **Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
 MCP) and subagents.
+
+**The panel** (the setup card and the live view) needs Claude Code 2.1.354 or later, in the desktop app or a terminal. On
+older versions, on other agents, or when the chat isn't open on screen, the same setup is posted in the chat instead.
+The live view follows the persona driver's log.
 
 **Recommended: the persona driver.** [dress-rehearsal-driver](https://github.com/taltara/dress-rehearsal-driver) gives
 every persona its own isolated browser through one shell command: short change-only answers, no missed toasts, and a
@@ -99,12 +120,15 @@ most personas proposed, every row opening to all its data) is a separate page te
 | File | What it is |
 |---|---|
 | `SKILL.md` | The loop, verdict rules, chat summary shape, red flags |
+| `setup.md` | What you see before a run starts, and what makes it start |
 | `cast-and-scenarios.md` | Tiers, quotas, the disruption deck, goals with a finish line, the back-test |
 | `brief-template.md` | The persona brief and its pre-launch checklist |
 | `harness.md` | Running safely in a shared browser: resets, time travel, harness artifacts |
 | `report-template.md` | Triage rules and the written report |
 | `report-schema.md` | The `findings.json` format |
-| `run-modes.md` | Custom counts, report-only runs, verification personas, no browser |
+| `run-modes.md` | Checking a change, comparing two versions, keeping fixes as tests, the reality check, custom counts, report-only runs, verification personas, no browser |
+
+The panel's code is in `hooks/`, its tests in `tests/`.
 
 ## Honest limits
 

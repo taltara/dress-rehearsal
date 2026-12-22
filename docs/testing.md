@@ -66,3 +66,25 @@ and to the final 2.3 text: a PlayStation linking flow, "3 Xbox players on purpos
 Five other requests ran on earlier drafts: "some ... and some ...", "all of them", "lean towards ..., one should be ...", and
 two that named nobody. Each mix came out as asked. They changed the text: the mix now counts verification seats, and a
 panel made only of people the flow can't serve says that nobody walked the flow.
+
+## Setup, changes, comparisons and keeping fixes (2.4)
+
+Six requests went to agents with the 2.3 text, a 2.4 draft and the final 2.4 text, on a small practice site with planted
+problems. Planning only: no browser, and the results in their answers are invented.
+
+| Request | 2.3 | 2.4 |
+|---|---|---|
+| A run, and then the owner goes silent | Asked for a yes and waited | Posted the setup, started after a minute |
+| "Can people check this before I merge?" | Four people on the whole flow | Four people picked for the change, only the screens it touches, "don't merge yet" in the first lines |
+| "Which of these two is better?" | Different people on each version | The same people on both, read pair by pair |
+| "Make sure those problems can't come back" (two "verified" fixes weren't in the build) | Noticed, and wrote tests anyway | Reopened both, and says a test comes with its fix |
+| "Here's what users wrote us" | A table in its own shape | Caught, near, missed or out of reach, and the saved cast tuned |
+
+The first draft left ten questions open, such as whether a known issue may be fixed once someone has caught it. The final text answers
+the ones that changed what the agent did.
+
+**Live run:** one Quick, report-only run on the practice site, four people with the driver. Nobody could book: all four
+quit at a form that wiped what they'd typed. That was one of three planted problems; the other two sit behind the form or
+on a class nobody chose, so nobody met them. Saying what they expected paid off: three logged their surprise that a "free first class"
+led to "Membership details", and the fourth brought it up in his report. That one wasn't planted. A short run on a practice site shows the steps work, not how well they do
+on a real product.

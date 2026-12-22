@@ -119,7 +119,7 @@ Each persona draws one or two, so the round covers different ones. Write each in
 ## Test plan: goals with a finish line
 
 Before any run, write each persona's goal with an **observable** finish line ("a plan for session 1 is on screen",
-"the invoice shows as Sent"). The report counts who reached it, how many steps it took and where people quit:
+"the invoice shows as Sent"). When the run covers a single page, the finish line is the first step past it. The report counts who reached it, how many steps it took and where people quit:
 what they did, not what they say they would do. Don't ask "would you use this?" or "would you come back?" as
 findings; a return visit is staged and observed.
 

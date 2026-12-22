@@ -1,10 +1,10 @@
 ---
 name: dress-rehearsal
-description: Use when building or changing a user-facing interface or flow (a page, form, onboarding, checkout, calculator, settings, an app screen) and you want to find what real people would misread, distrust or quit over before release; when someone asks for a "dress rehearsal", "persona run", "persona test", "synthetic users", "usability test", "usability pass" or "walk it as a user"; when someone names who to test with ("some Xbox players", "people who aren't technical"); or when re-checking a flow after fixes.
+description: Use when building or changing a user-facing interface or flow (a page, form, onboarding, checkout, calculator, settings, an app screen) and you want to find what real people would misread, distrust or quit over before release; when someone asks for a "dress rehearsal", "persona run", "persona test", "synthetic users", "usability test", "usability pass" or "walk it as a user"; when someone names who to test with ("some Xbox players", "people who aren't technical"); when someone wants people to check a change before merging, or asks which of two versions works better; when real users' reports should be compared with an earlier run; or when re-checking a flow after fixes.
 license: MIT
 metadata:
   author: Tal Tarablus
-  version: "2.0.8"
+  version: "2.4.0"
 ---
 
 # Dress rehearsal
@@ -32,34 +32,38 @@ users or analytics).
 
 ## The loop
 
-1. **Plan.** Pick a tier (Quick 4, Standard 8, Full 14 personas). Lean the panel the way the owner asked ("some of them
+1. **Set up.** Show the owner the run before anything starts, filled in from their request with defaults for the rest.
+   It starts by itself after a minute if they leave it alone ([setup.md](setup.md)).
+2. **Plan.** Take the tier from the setup (Quick 4, Standard 8, Full 14 personas). Lean the panel the way the owner asked ("some of them
    Xbox players", "all of them not technical"), then spread the rest with the quotas and the disruption deck
    ([cast-and-scenarios.md](cast-and-scenarios.md)). Give each persona a goal with an observable
    finish line. List the known issues for the back-test. For each persona, note what it needs: a test account per
    role, a stand-in for any outside service the goal touches, and the app-wide settings it needs; personas that need
-   different app-wide settings can't run at the same time ([harness.md](harness.md)). Show the owner the cast, the
-   goals, the tier and which personas run together; start when they agree, or right away if they already said to go
-   ahead.
-2. **Brief.** One brief per persona from [brief-template.md](brief-template.md). Run its checklist.
-3. **Run a round.** A round is a set of personas on one frozen build. By default each persona runs as its own
+   different app-wide settings can't run at the same time ([harness.md](harness.md)). Post the cast in a few lines and
+   carry on.
+3. **Brief.** One brief per persona from [brief-template.md](brief-template.md). Run its checklist.
+4. **Run a round.** A round is a set of personas on one frozen build. By default each persona runs as its own
    background worker (a subagent, task or process, whatever your agent has), in parallel, in waves of at most four,
    each wave grouped by the accounts and app-wide settings its personas need, so a round may take several waves.
    Reset state before each persona ([harness.md](harness.md)). Run one at a time only when browsers can't be isolated.
-4. **Triage** ([report-template.md](report-template.md)). Personas report in the findings shape, so merging is
+5. **Triage** ([report-template.md](report-template.md)). Personas report in the findings shape, so merging is
    matching, not rewriting. Add every finding to `findings.json` ([report-schema.md](report-schema.md)) as defect,
    friction, missing or opinion, and every idea to `ideas`. When personas hit or propose the same thing on their own,
    merge them and list each one: agreement is the ranking. Mark harness artifacts as `artifact` with the reason.
-5. **Reproduce, then fix.** Reproduce each defect and friction finding yourself first (replay the persona's recorded
+6. **Reproduce, then fix.** Reproduce each defect and friction finding yourself first (replay the persona's recorded
    steps where the driver keeps them); what you can't reproduce is marked `not-reproduced` and left alone. As you
    reproduce, add where it lives in the code (file, line, element) and a fix prompt. Fix defects, and friction seen
    by two or more or named as a quit point. Missing features, opinions and ideas go to the owner. Fix between rounds,
    never during one, and check each fix yourself in the browser or driver before the next round: unit tests aren't
    the check for focus, timing or anything a library does after your code runs.
-6. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
+7. **Verify.** Fresh personas, briefed with the original goal only. If they find a new defect or a blocker, fix it
    and verify again. Their results give the verdict.
-7. **Report.** Post the chat summary below, built from `findings.json`.
+8. **Keep the fixes.** Turn each verified fix into an automated test, unless the setup says not to
+   ([run-modes.md](run-modes.md)).
+9. **Report.** Post the chat summary below, built from `findings.json`.
 
-Other counts, report-only runs, verification details and runs without a browser: [run-modes.md](run-modes.md).
+Checking a change, comparing two versions, comparing a past run with what real users say, other counts, report-only
+runs and runs without a browser: [run-modes.md](run-modes.md).
 
 ## Verdict
 
@@ -76,6 +80,7 @@ Other counts, report-only runs, verification details and runs without a browser:
   under **By role**: leave it out of "Reached the goal" (so <N> is everyone else) and of "reached every goal" above,
   unless the whole panel is that role. What it finds counts like any other finding.
 - A fix for something only one role hit stays `fixed`, not `verified`, until someone in that role walks the final build.
+- A known issue that is still open counts for the verdict too, and gets its own line in the summary.
 - If the panel caught under half of the known issues, say in the verdict reason that a clean result is weak evidence.
 
 ## Chat summary (post exactly this shape)
@@ -91,7 +96,8 @@ Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · K
 1. <id> <title> · <severity> <type> · seen by <n> · size <S/M/L> · <status>
    (up to 5, open first, then fixed but not verified)
 
-**Top ideas** (by how many personas proposed them): <I1 title> (<n>/<N>); <I2 title> (<n>/<N>)
+**Known before, still open:** <title>; <title> (leave out if none)
+**Top ideas** (by how many personas proposed them): <I1 title> (<n>/<N>); <I2 title> (<n>/<N>) (leave out for a Quick run)
 **For you to decide:** <D1 question>; <D2 question>
 **Not covered:** <list>
 Findings: <path to findings.json>
@@ -105,6 +111,7 @@ Findings: <path to findings.json>
 | Count goals reached, steps and quit points | What a persona does is evidence; "I'd come back" is not |
 | Withhold known issues (back-test) | It tells you how much a clean result is worth |
 | Give every setup snippet in full | A brief that promises a snippet it doesn't contain produces a skipped step |
+| Have them say what they expect before a press that matters | People get past a misleading label and never mention it |
 | Force "why I'd leave" before suggestions | Reasons to leave are the finding; suggestions are cheap |
 | Rank findings and ideas by agreement | What several different personas hit or propose on their own is the strongest signal |
 | Point each reproduced finding at the code | The fix starts where the problem lives, not with a search |

@@ -33,6 +33,9 @@ Done when: <the observable finish line, e.g. "a plan for session 1 is on screen"
 - <Known gaps that are out of scope, e.g. "the page has no translation yet: report only broken layout, not English text".>
 - Interact like a person: clicks, taps, typing, keys. Run JavaScript only for the snippets below, exactly as given.
 - Look again straight after each action: confirmations can be brief.
+- Before a press that matters to you (it sends, buys, connects, deletes, moves you on, or you aren't sure what the label
+  means), say what you expect to happen. Then compare. If something else happened, that's a finding, even if you got
+  through. <Where the driver has a place for the expectation and the surprise, use it.>
 - Use only what this person knows and what the screen says. Where they would stop, give up or ask someone, stop there
   and report it.
 - <Any stand-in for an outside service: what it is, that it's a stand-in, and not to report problems with it.>
@@ -60,7 +63,7 @@ Done when: <the observable finish line, e.g. "a plan for session 1 is on screen"
    One sentence why.
 4. **Funnel**: for each step you tried, whether you passed it, struggled or quit.
 5. **Findings**, each as: title; where; the steps that lead to it; expected and actual; your words in the moment
-   (one short quote); type (defect / friction / missing feature / content opinion); severity (blocker / major /
+   (one short quote); whether it surprised you after you'd said what you expected; type (defect / friction / missing feature / content opinion); severity (blocker / major /
    minor); a fix suggestion; a screenshot name if you took one.
 6. **Ideas**: features, layout, design or wording that would have helped this person, each with the moment that
    prompted it and the kind (feature / layout / design / copy). Only after the findings, and only ideas this person
@@ -73,6 +76,10 @@ Answer in the findings shape (report-schema.md: your panel entry, funnel row, fi
 merge it as is. If the driver can save a report, hand it in that way too.
 Don't edit files. Say what state you left the browser in (page, signed in or not); the runner resets it.
 ```
+
+**For a Quick run**, replace the nine parts with these, under 250 words: why I'd leave; goal reached or not, and where I
+quit or nearly quit; up to three findings (title, where, steps, expected and actual, my words, type, severity); what I got
+through only by knowing too much. No score, funnel or ideas.
 
 ## Checklist before launching
 

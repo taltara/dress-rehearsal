@@ -56,8 +56,9 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 | Field | Values |
 |---|---|
 | `run.tier` | `quick`, `standard`, `full`, `custom` |
-| `run.mode` | `fix` (default), `report-only` |
-| `run.verdict` | `ship`, `ship-after-fixes`, `hold`, `not-signed-off` (rules in SKILL.md) |
+| `run.mode` | `fix` (default), `report-only`, `change`, `compare` |
+| `run.verdict` | `ship`, `ship-after-fixes`, `hold`, `not-signed-off` (rules in SKILL.md); left out in a comparison |
+| `run.winner` | only in a comparison: `A`, `B` or `none` |
 | `run.roles` | the roles the owner asked for: `name`, `audience` (`inside`, `outside`), `done_when`; optional |
 | `panel[].role` | the name of the requested role this persona fills; leave out for everyone else |
 | `panel[].basis` | `sourced` (from real user data), `assumed`, `mixed` |
@@ -73,6 +74,10 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 | `findings[].evidence` | `seen` (on screen, screenshot), `code` (traced in code), `inferred` (reasoned, not seen) |
 | `findings[].status` | `open`, `reproduced`, `not-reproduced`, `artifact` (caused by the test setup), `fixed`, `verified`, `owner` |
 | `findings[].size` | `S` (under an hour), `M` (a day), `L` (more) |
+| `findings[].surprise` | `true` when they had said what they expected before pressing; `expected` then holds their words; optional |
+| `findings[].test` | the automated test that keeps the fix: its file and name; optional |
+| `panel[].version` | in a comparison, which version this walk was on: `A` or `B` |
+| `panel[].pair` | in a comparison, the person both walks belong to |
 | `findings[].code` | where it lives, added by the runner while reproducing: `file`, `line`, `element`; optional |
 | `findings[].fix_prompt` | a prompt someone can paste to fix it, with the code location and a test; optional |
 | `ideas[].kind` | `feature`, `layout`, `design`, `copy` |
@@ -80,6 +85,7 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 | `ideas[].solves` | finding IDs it would solve, if any |
 
 - `missing` and `opinion` findings get `"status": "owner"` and `"owner_decision": true`, and go in `decisions` too.
+- A Quick run leaves out `score`, `funnel` and `ideas`.
 - `not-reproduced` and `artifact` findings stay in the file with a note in `actual`, so nobody chases them again.
 - A finding with one entry in `seen_by` is shown as "seen once".
 - For an `outside` role, `goal_reached` means its own `done_when`. The product not supporting that person is a `missing`

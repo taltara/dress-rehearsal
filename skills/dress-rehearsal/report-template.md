@@ -15,6 +15,10 @@ Severity: **blocker** (can't reach the goal, or quits), **major** (reaches it wi
 Evidence: **seen** (on screen, with a screenshot), **code** (you traced the cause), **inferred** (reasoned, not seen).
 Only `seen` and `code` findings count toward the verdict.
 
+**Surprises.** Someone said what they expected before a press and got something else. Count it as friction even when they
+reached the goal, and as a defect when the screen says one thing and does another. An expectation written after the press
+is an opinion.
+
 ## Before acting on a finding
 
 1. Is it a harness artifact? Check harness.md's table. If so, mark it `artifact` with the reason.
