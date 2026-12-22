@@ -7,7 +7,7 @@
   fix list is the deliverable. Save the cast and findings outside the repository unless the owner wants them in it.
   Ask which mode the owner wants if their request doesn't say.
 - **Verification personas** get the original goal, one disruption and no probes about what changed. Include a sceptic
-  when you have two.
+  when you have two, and a fresh person from each requested role whose own findings were fixed.
 - **Name the build** by commit and round (`a1b2c3d+round2` when fixes are uncommitted).
 - **Freeze the back-test list** before round 1, and don't fix those issues until the run ends.
 

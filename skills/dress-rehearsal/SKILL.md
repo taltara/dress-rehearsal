@@ -1,6 +1,6 @@
 ---
 name: dress-rehearsal
-description: Use when building or changing a user-facing interface or flow (a page, form, onboarding, checkout, calculator, settings, an app screen) and you want to find what real people would misread, distrust or quit over before release; when someone asks for a "dress rehearsal", "persona run", "persona test", "synthetic users", "usability test", "usability pass" or "walk it as a user"; or when re-checking a flow after fixes.
+description: Use when building or changing a user-facing interface or flow (a page, form, onboarding, checkout, calculator, settings, an app screen) and you want to find what real people would misread, distrust or quit over before release; when someone asks for a "dress rehearsal", "persona run", "persona test", "synthetic users", "usability test", "usability pass" or "walk it as a user"; when someone names who to test with ("some Xbox players", "people who aren't technical"); or when re-checking a flow after fixes.
 license: MIT
 metadata:
   author: Tal Tarablus
@@ -32,8 +32,9 @@ users or analytics).
 
 ## The loop
 
-1. **Plan.** Pick a tier (Quick 4, Standard 8, Full 14 personas) and spread the cast with the quotas and the
-   disruption deck ([cast-and-scenarios.md](cast-and-scenarios.md)). Give each persona a goal with an observable
+1. **Plan.** Pick a tier (Quick 4, Standard 8, Full 14 personas). Lean the panel the way the owner asked ("some of them
+   Xbox players", "all of them not technical"), then spread the rest with the quotas and the disruption deck
+   ([cast-and-scenarios.md](cast-and-scenarios.md)). Give each persona a goal with an observable
    finish line. List the known issues for the back-test. For each persona, note what it needs: a test account per
    role, a stand-in for any outside service the goal touches, and the app-wide settings it needs; personas that need
    different app-wide settings can't run at the same time ([harness.md](harness.md)). Show the owner the cast, the
@@ -71,6 +72,10 @@ Other counts, report-only runs, verification details and runs without a browser:
 
 - Only `seen` and `code` findings count. A fix that hasn't passed a verification round still counts as open for
   Ship, and is listed under Ship after fixes.
+- An outside role (someone the flow can't serve, see cast-and-scenarios.md) has its own finish line and its own count
+  under **By role**: leave it out of "Reached the goal" (so <N> is everyone else) and of "reached every goal" above,
+  unless the whole panel is that role. What it finds counts like any other finding.
+- A fix for something only one role hit stays `fixed`, not `verified`, until someone in that role walks the final build.
 - If the panel caught under half of the known issues, say in the verdict reason that a clean result is weak evidence.
 
 ## Chat summary (post exactly this shape)
@@ -79,7 +84,8 @@ Other counts, report-only runs, verification details and runs without a browser:
 **<Verdict>** · <product>: <flow> · <tier>, <N> personas, <rounds> rounds
 <headline>. <verdict reason>
 
-Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · Known issues caught: <a>/<b> · Open blockers: <n>
+Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · Known issues caught: <a>/<b> (or "none listed") · Open blockers: <n>
+**By role:** <role> <x>/<seats> <reached what>: <their top finding, "k of n">; <next role> (leave out if no roles were set)
 
 **Fix next**
 1. <id> <title> · <severity> <type> · seen by <n> · size <S/M/L> · <status>
@@ -114,6 +120,8 @@ Findings: <path to findings.json>
   keyboard" and let him find the field.
 - **Leaking state between personas.** A shared browser keeps cookies and storage: persona 2 lands in persona 1's account.
 - **Counting opinions as defects.** "Add a rest timer" is a feature request for the owner, not a bug.
+- **Bending a role to fit the goal.** Asked for Xbox players on a PlayStation flow, the runner gives each one a
+  PlayStation too, and the reaction the owner wanted never happens. Change the finish line, not the person.
 - **Over-fixing.** One persona's taste isn't a reason to redesign.
 - **Asking "would you use it?"** Stated intentions flatter. Stage the return visit and watch what happens.
 

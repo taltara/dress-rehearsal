@@ -10,10 +10,11 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
     "build": "a1b2c3d", "date": "2026-12-07", "tier": "standard", "cost": "3 rounds, 8 personas, about 2 h",
     "verdict": "ship-after-fixes",
     "verdict_reason": "No blockers left; one major finding is fixed but not yet verified.",
-    "headline": "Six of eight got through; returning users lost their drafts"
+    "headline": "Six of eight got through; returning users lost their drafts",
+    "roles": [{ "name": "Not technical", "audience": "inside", "done_when": "the invoice shows as Sent" }]
   },
   "panel": [
-    { "id": "P1", "name": "Dana, 52, bookkeeper", "basis": "assumed", "device": "phone 390×844", "input": "touch",
+    { "id": "P1", "name": "Dana, 52, bookkeeper", "role": "Not technical", "basis": "assumed", "device": "phone 390×844", "input": "touch",
       "language": "en", "attitude": "sceptic", "level": "beginner", "visit": "returning after days",
       "stakes": "her clients' money", "returning": true, "disruptions": ["back after 8 days"],
       "round": "1", "goal_reached": false, "steps": 14, "quit_point": "Drafts list looked empty", "score": 2 }
@@ -57,9 +58,12 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 | `run.tier` | `quick`, `standard`, `full`, `custom` |
 | `run.mode` | `fix` (default), `report-only` |
 | `run.verdict` | `ship`, `ship-after-fixes`, `hold`, `not-signed-off` (rules in SKILL.md) |
+| `run.roles` | the roles the owner asked for: `name`, `audience` (`inside`, `outside`), `done_when`; optional |
+| `panel[].role` | the name of the requested role this persona fills; leave out for everyone else |
 | `panel[].basis` | `sourced` (from real user data), `assumed`, `mixed` |
 | `panel[].round` | `"1"`, `"2"`, `"3"`, `"verify"` |
 | `panel[].goal_reached` | `true` / `false`: the observable finish line from the test plan |
+| `panel[].out_of_character` | what they got through only by knowing more than the person would; optional |
 | `panel[].steps` | actions taken until the finish line, or until quitting |
 | `panel[].quit_point` | where they quit or nearly quit; `null` if neither |
 | `panel[].score` | 1–5, anchored to what happened (brief-template.md); optional, never the headline |
@@ -78,6 +82,8 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 - `missing` and `opinion` findings get `"status": "owner"` and `"owner_decision": true`, and go in `decisions` too.
 - `not-reproduced` and `artifact` findings stay in the file with a note in `actual`, so nobody chases them again.
 - A finding with one entry in `seen_by` is shown as "seen once".
+- For an `outside` role, `goal_reached` means its own `done_when`. The product not supporting that person is a `missing`
+  finding for the owner. Not telling them is `friction`.
 - Ranking: findings by severity, then by how many personas are in `seen_by`; ideas by how many are in `raised_by`, then
   by how many findings they solve.
 - Ideas always go to the owner, like decisions; they are never built automatically.

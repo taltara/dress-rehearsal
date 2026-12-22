@@ -50,3 +50,19 @@ minor findings the product's own tests hadn't caught (a half-finished session co
 progress; a test day with no plain way to start). The panel caught all three withheld known issues, which the report
 itself discounted because one persona had read the source code and the cast leaned toward the known issues. Both
 holes are now closed in the skill: personas may not read project files, and probes aimed at known issues don't count.
+
+## Choosing who's on the panel (2.3)
+
+Planning runs only: agents wrote the cast, two briefs and an invented result; no browser. The same request went to 2.2.1
+and to the final 2.3 text: a PlayStation linking flow, "3 Xbox players on purpose and 2 people who aren't technical".
+
+| | 2.2.1 | 2.3 |
+|---|---|---|
+| Who the Xbox players were | All three were given a PlayStation, so they could reach the goal | None had ever had one |
+| What counted as success for them | Getting PlayStation games listed | The screen tells them it isn't for them and they stop, judged from their steps; their brief doesn't say so |
+| Result per role | Not in the summary | Its own line, with their top finding |
+| Fix only the Xbox players prompted | No Xbox player checked it | Checked by a fresh Xbox player |
+
+Five other requests ran on earlier drafts: "some ... and some ...", "all of them", "lean towards ..., one should be ...", and
+two that named nobody. Each mix came out as asked. They changed the text: the mix now counts verification seats, and a
+panel made only of people the flow can't serve says that nobody walked the flow.

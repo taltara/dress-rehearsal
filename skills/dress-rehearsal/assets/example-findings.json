@@ -10,12 +10,20 @@
     "verdict_reason": "Both blockers are fixed and passed the verification round. One major finding is fixed but not yet verified, and two decisions are open.",
     "headline": "Six of eight got through; returning users lost their drafts",
     "cost": "3 rounds, 8 personas, about 2 h",
-    "mode": "fix"
+    "mode": "fix",
+    "roles": [
+      {
+        "name": "Not technical",
+        "audience": "inside",
+        "done_when": "the invoice shows as Sent"
+      }
+    ]
   },
   "panel": [
     {
       "id": "P1",
       "name": "Dana, 52, bookkeeper",
+      "role": "Not technical",
       "basis": "sourced",
       "device": "phone 390×844",
       "input": "touch",
@@ -58,6 +66,7 @@
     {
       "id": "P3",
       "name": "Noa, 34, café owner",
+      "role": "Not technical",
       "basis": "assumed",
       "device": "phone 375×812",
       "input": "touch",

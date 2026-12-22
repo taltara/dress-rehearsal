@@ -38,6 +38,8 @@ receipts:
 - **A panel that isn't one person ten times.** Quotas (a sceptic, a small phone, a returning user, an access need,
   another language or right-to-left) and a deck of disruptions: reloads, typos, the back button, slow networks,
   coming back eight days later.
+- **You choose who's on it.** Say the mix when you ask: *"make some of them Xbox players"*, *"all of them not
+  technical"*, *"some like this, some like that"*. The panel leans that way, and the report says how each kind of person did.
 - **Results you can act on.** One `findings.json` and a short summary in chat with a fix list. The optional HTML
   report (below) adds **Copy as issue** and **Copy fix prompt** to every finding.
 - **Owners decide.** Feature requests and matters of taste go to you as decisions, not into the code.
@@ -76,7 +78,8 @@ receipts:
 **Other agents that read Agent Skills**: copy `skills/dress-rehearsal/` into your agent's skills folder. The skill
 itself is plain Markdown; it needs a browser tool and subagents to run.
 
-Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."*
+Then ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."* Add who you
+want on the panel, in your own words: *"Make some of them first-time buyers and a couple who aren't technical."*
 
 **Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
 MCP) and subagents.

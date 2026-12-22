@@ -23,6 +23,51 @@ A **round** is a set of personas on one frozen build. Fixes go in between rounds
   browser (separate Playwright contexts, separate profiles). In a shared browser, run them one at a time and reset
   state between them ([harness.md](harness.md)).
 
+## Lean the panel the way the owner asks
+
+The owner can say who they want in plain words when asking for the run: "make some of them Xbox players", "all of
+them not technical", "a few parents, the rest gamers". Take it as said, turn it into seats, and show the mix in one
+line with the cast ("3 Xbox players, 2 not technical, 3 spread by the quotas"). Don't make them fill anything in.
+
+| They say | Seats |
+|---|---|
+| a number | that number |
+| "one", "a couple", "a few" | 1, 2, 3 |
+| "some", or "some like this, some like that" | about a third of the panel for each, at least 2 |
+| "mostly" | about two thirds |
+| "all of them" | everyone, the verification round included |
+| "lean towards", "more like" | about half |
+| nothing | none; suggest one or two kinds of people with the cast: someone the flow leaves out (uses the rival, doesn't own what it assumes), and someone below the level it's written for |
+
+**Who they are.** For each kind of person asked for (a role), write down what they have, what they've never had, and
+what they don't know. Facts, never a caricature. What sets the role apart stays true in every seat: an Xbox player
+asked for on a PlayStation flow has never owned a PlayStation, unless the owner says otherwise.
+
+**Their goal.** If the flow can serve them, it's the normal goal. If it can't (an `outside` role), keep the reason they'd
+come and give them a finish line they can reach and you can see: usually that they stop before the steps that can't work
+for them, or take what the product offers instead, because the screen told them so. That finish line is for you and the
+report. Their brief says only "Done when: you have what you came for, or you've decided to stop", or it gives the answer away.
+
+**Seating them:**
+
+- Their seats come out of the tier's count and are filled first. Then spread everything else with the quotas below,
+  across the whole panel: one of the Xbox players can also be the sceptic, and another the one on a small phone.
+- People in the same role differ in everything but the role. The role itself doesn't count toward the two shared traits.
+- When the mix rules a quota out ("all of them experts" leaves no beginner), the owner's mix wins. List the quota
+  under Not covered.
+- The mix counts every seat, verification included. Keep one of a role's seats for verification when it has three or
+  more, and put the rest in the same round where they fit, so they react to the same build.
+- When something only one role hit gets fixed, one of the tier's verification seats goes to a fresh person in that
+  role. Add a seat only when there are more such roles than verification seats, and say so; the tier keeps its name.
+- When everyone is in an outside role, nobody walks the flow itself: say so in the plan, under Not covered and in the
+  verdict reason. The verdict then covers only how the product treats them.
+- A role chosen because of a known issue doesn't count as a catch in the back-test.
+
+Report each role on its own ("3 of 3 Xbox players"), because "3 of 8" hides it. People in one role agreeing shows that
+it matters to that role, not to everyone.
+
+**Reusing a mix.** Save each role with the cast, so the owner can ask for "the same Xbox players again" next time.
+
 ## Spread the cast
 
 Personas from one model drift toward the same person. Push them apart on purpose.
@@ -34,7 +79,8 @@ Personas from one model drift toward the same person. Push them apart on purpose
 - keyboard-only, screen reader, 200% zoom or another access need;
 - another language, and right-to-left if the product supports it;
 - someone with real stakes (their money, health, data or reputation);
-- someone indifferent, who has no particular reason to care about the product.
+- someone indifferent, who has no particular reason to care about the product;
+- a beginner, or someone who isn't technical.
 
 No two personas share more than two of: device, input, language, attitude, visit, level.
 
@@ -91,7 +137,8 @@ better at this product. If nothing is known, skip it and say so.
 
 ```
 docs/personas/
-  cast.json                    # each persona: who, traits (sourced/assumed), device, input, language, draws
+  roles.md                     # each kind of person asked for: has, never had, doesn't know, goal
+  cast.json                    # each persona: who, role, traits (sourced/assumed), device, input, language, draws
   calibration.md               # back-test hit rate per run
   <flow>/briefs/P1.md          # the brief as sent
   <flow>/<date>/findings.json  # report-schema.md

@@ -59,6 +59,7 @@ build at it with a local-only switch that is never committed and is undone when 
 - Copy the real service's labels where you know them; otherwise tell personas the stand-in's labels may differ.
 - Size its data to each persona's story: a persona described as a heavy user needs data to match, or the run reports
   "the numbers are too low".
+- A role that doesn't have the outside service gets nothing in the stand-in: no account, no profile, no sign-in.
 - Make the data consistent, not just sized: derive every number the app shows from one source in the stand-in (a
   progress of 1% with no trophies earned reads as a defect, and an expert persona will report it).
 - Spot-check what the app shows from the stand-in before the first wave, and again after any change to the stand-in:

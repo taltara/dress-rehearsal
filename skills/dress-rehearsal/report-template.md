@@ -21,9 +21,14 @@ Only `seen` and `code` findings count toward the verdict.
 2. Reproduce it yourself on a clean state. If you can't, mark it `not-reproduced` and move on.
 3. Merge duplicates into one finding with every persona in `seen_by`, and the same for ideas in `raised_by`.
    Agreement ranks them: findings by severity, then by how many personas hit them; ideas by how many proposed them,
-   then by how many findings they'd solve. One persona's item stays, ranked last.
-4. Where you reproduced it, add `code` (file, line, element) and a `fix_prompt` someone can paste as is.
-5. Size it: S under an hour, M about a day, L more.
+   then by how many findings they'd solve. One persona's item stays, ranked last. When a requested role hit it, also
+   say how many of that role, out of those who walked the build before the fix ("3 of 3 Xbox players").
+4. Read each persona's "Out of character" answer. A step they got through that way counts as `struggle`, or `quit` if
+   the person would have stopped, and the goal as not reached when it depended on that step.
+   For an outside role, set `goal_reached` yourself from their recorded steps against the role's `done_when`: their
+   brief doesn't tell them the finish line, so their own answer doesn't settle it.
+5. Where you reproduced it, add `code` (file, line, element) and a `fix_prompt` someone can paste as is.
+6. Size it: S under an hour, M about a day, L more.
 
 ## Written report (when the owner wants one in the repository)
 
@@ -40,6 +45,9 @@ Reached the goal: <x>/<N> · Known issues caught: <a>/<b> · Open blockers: <n>
 
 ## Fix list
 | ID | Finding | Type · severity | Seen by | Evidence | Size | Status |
+
+## By role
+| Role | Reached their finish line | What only they hit | What they made of it, in a quote |
 
 ## For the owner to decide
 <Missing features and opinions: who raised them and why they matter.>
