@@ -152,6 +152,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   const who = (ids, all = true) => `<span class="who" title="${ids.map((i) => P[i]?.first).join(", ")}">${panel.filter((p) => all || ids.includes(p.id)).map((p) =>
     `<span class="pip ${ids.includes(p.id) ? "" : "off"}" style="--p:${P[p.id].color}">${P[p.id].init}</span>`).join("")}${all ? `<span class="n">${ids.length}/${N}</span>` : ""}</span>`;
 
+  // Roles the owner asked for. An outside role has its own finish line, so it's counted apart.
+  const roles = [...new Set(panel.map((p) => p.role).filter(Boolean))].map((name) => ({ name, seats: panel.filter((p) => p.role === name), outside: (run.roles || []).some((r) => r.name === name && r.audience === "outside"), doneWhen: (run.roles || []).find((r) => r.name === name)?.done_when }));
+  const served = panel.filter((p) => !roles.some((r) => r.outside && r.name === p.role)), inside = served.length ? served : panel;
+  const onlyRole = (ids) => roles.find((r) => r.seats.length > 1 && r.seats.length < panel.length && ids.length && ids.every((i) => r.seats.some((p) => p.id === i)));
+  const count = (ids) => { const r = onlyRole(ids); const before = r?.seats.filter((p) => p.round !== "verify" || ids.includes(p.id)); // those who walked it before the fix
+    return r ? `${ids.length} of ${before.length} · ${esc(r.name)}` : `${ids.length} of ${N}`; };
+
   const names = (ids) => ids.map((i) => P[i]?.first ?? i).join(", ");
   const TYPE = { defect: "Defect", friction: "Friction", missing: "Missing feature", opinion: "Opinion" };
   const STATUS = { open: "open", reproduced: "reproduced", "not-reproduced": "not reproduced", artifact: "test artifact", fixed: "fixed, not verified yet", verified: "fixed and verified", owner: "your call" };
@@ -167,7 +174,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   const source = (f) => { const c = f.code?.[0], more = (f.code?.length ?? 0) - 1;
     return [f.where ? `<b>${esc(f.where)}</b>` : "", c ? `${esc(c.file.split("/").pop())}:${c.line}${more > 0 ? ` +${more}` : ""}` : ""].filter(Boolean).join(" · "); };
   const issue = (f) => `<details class="issue" id="${f.id}" style="--sev:${SEV[f.severity][1]}">
-    <summary><span class="dot" title="${f.severity}"></span><div><div class="t">${esc(f.title)}</div><div class="src">${source(f)}</div></div><span class="n">${f.seen_by.length} of ${N}</span></summary>
+    <summary><span class="dot" title="${f.severity}"></span><div><div class="t">${esc(f.title)}</div><div class="src">${source(f)}</div></div><span class="n">${count(f.seen_by)}</span></summary>
     <div class="more">
       <dl class="what"><dt>Happens</dt><dd>${esc(f.actual)}</dd><dt>Should</dt><dd>${esc(f.expected)}</dd>
         ${f.repro?.length ? `<dt>Steps</dt><dd>${f.repro.map(esc).join(" → ")}</dd>` : ""}
@@ -185,13 +192,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     ...real.filter((f) => f.status === "owner" && !(D.ideas || []).some((x) => (x.solves || []).includes(f.id))).map((f) => ({ title: f.title, by: f.seen_by, solves: [f.id], kind: TYPE[f.type], moment: f.where, quote: f.quote }))]
     .sort((a, b) => b.by.length - a.by.length || b.solves.length - a.solves.length);
 
-  const ideaRow = (x) => `<details class="issue idea-d"><summary class="idea"><div>${esc(x.title)}</div><span class="n">${x.by.length} of ${N}</span></summary>
+  const ideaRow = (x) => `<details class="issue idea-d"><summary class="idea"><div>${esc(x.title)}</div><span class="n">${count(x.by)}</span></summary>
     <div class="more"><dl class="what"><dt>Proposed by</dt><dd>${esc(names(x.by))}</dd>
       ${x.moment ? `<dt>When</dt><dd>${esc(x.moment)}${x.quote ? ` <span class="quote">“${esc(x.quote)}”</span>` : ""}</dd>` : ""}
       ${x.kind ? `<dt>Kind</dt><dd>${esc(x.kind)}</dd>` : ""}
       ${x.solves.length ? `<dt>Solves</dt><dd>${x.solves.map((id) => `<a href="#${id}">${esc(findings.find((f) => f.id === id)?.title ?? id)}</a>`).join("<br>")}</dd>` : ""}</dl></div></details>`;
   const [vLabel, vColor] = VERDICT[run.verdict] ?? [run.verdict, "var(--grey)"];
-  const reached = panel.filter((p) => p.goal_reached).length;
+  const reached = inside.filter((p) => p.goal_reached).length;
   const bt = D.backtest || [], caught = bt.filter((b) => b.caught_by.length).length;
   const steps = D.funnel?.steps ?? [], res = D.funnel?.results ?? {};
   const MARK = { pass: "✓", struggle: "~", quit: "✕", skip: "" };
@@ -201,7 +208,8 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   document.getElementById("main").innerHTML = `
     <div class="top"><span>${esc(run.product)} · ${date}</span><button class="copyall" id="all">Copy all fixes</button></div>
     <div class="verdict" style="--c:${vColor}"><span class="cue"></span><h1><small>${vLabel}</small>${esc(run.headline)}</h1></div>
-    <p class="tally"><b>${reached} of ${panel.length}</b> reached the goal · <b>${next.length}</b> to fix</p>
+    <p class="tally"><b>${reached} of ${inside.length}</b> reached the goal · <b>${next.length}</b> to fix</p>
+    ${roles.filter((r) => r.seats.length < panel.length).map((r) => `<p class="tally"${r.doneWhen ? ` title="${esc(r.doneWhen)}"` : ""}>${esc(r.name)}: <b>${r.seats.filter((p) => p.goal_reached).length} of ${r.seats.length}</b> reached ${r.outside ? "their own finish line" : "the goal"}</p>`).join("")}
 
     <h2>Fix next <span>${next.length}</span></h2>
     <div class="list">${next.map(issue).join("") || `<p style="padding:14px 16px;margin:0">Nothing major is open.</p>`}</div>
@@ -221,7 +229,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       ${smaller.length ? `<h3>Smaller fixes (${smaller.length})</h3><div class="list">${smaller.map(issue).join("")}</div>` : ""}
       ${bt.length ? `<h3>Known issues we didn't tell the panel: caught ${caught} of ${bt.length}</h3>${list(bt.map((b) => `${esc(b.title)}: ${b.caught_by.length ? b.caught_by.map((i) => P[i]?.first).join(", ") : "<em>missed</em>"}`))}` : ""}
       ${findings.filter(out).length ? `<h3>Ruled out</h3>${list(findings.filter(out).map((f) => `${esc(f.title)}: ${esc(f.actual)}`))}` : ""}
-      <h3>Who was on the panel</h3>${list(panel.map((p) => `<b>${esc(p.name)}</b>: ${esc(p.device)}, ${esc(p.input)}, ${esc(p.attitude)}. ${p.goal_reached ? "Reached the goal" : "Didn't reach the goal"} in ${p.steps} steps.`))}
+      <h3>Who was on the panel</h3>${list(panel.map((p) => `<b>${esc(p.name)}</b>${p.role ? ` (${esc(p.role)})` : ""}: ${esc(p.device)}, ${esc(p.input)}, ${esc(p.attitude)}. ${p.goal_reached ? "Reached the goal" : "Didn't reach the goal"} in ${p.steps} steps.${p.out_of_character && p.out_of_character !== "None" ? ` Out of character: ${esc(p.out_of_character)}` : ""}`))}
       ${(D.working || []).length ? `<h3>What worked</h3>${list(D.working.map(esc))}` : ""}
       ${(D.not_covered || []).length ? `<h3>Not covered</h3>${list(D.not_covered.map(esc))}` : ""}
     </details>
