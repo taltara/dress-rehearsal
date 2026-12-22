@@ -87,7 +87,7 @@ export function seatsFor(share: string, seats: number) {
   }
 }
 
-export const COLORS = ['#d97757', '#5a7bd8', '#3d9a5f', '#b07cc6', '#c98a1b', '#4aa3a2'] as const
+export const COLORS = ['#5a7bd8', '#3d9a5f', '#b07cc6', '#c98a1b', '#4aa3a2', '#d97757'] as const
 export const MIXED = '#9a988f'
 
 export type Part = { who: string; count: number; color: string }

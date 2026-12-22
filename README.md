@@ -128,7 +128,10 @@ most personas proposed, every row opening to all its data) is a separate page te
 | `report-schema.md` | The `findings.json` format |
 | `run-modes.md` | Checking a change, comparing two versions, keeping fixes as tests, the reality check, custom counts, report-only runs, verification personas, no browser |
 
-The panel's code is in `hooks/`, its tests in `tests/`.
+**What the plugin runs.** The skill is plain Markdown. The panel is a small readable module in `hooks/` (tests in `tests/`) that
+adds `/dr`, a tool that shows the setup and a tool that shows the live view. While a run is on, it reads that run's own
+folder: each persona's action log and a small picture of their screen. It sends nothing, fetches nothing, starts no other
+program and changes no files. `/dr` passes your request on to Claude as a message in the chat.
 
 ## Honest limits
 

@@ -4,7 +4,7 @@ description: Use when building or changing a user-facing interface or flow (a pa
 license: MIT
 metadata:
   author: Tal Tarablus
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Dress rehearsal
