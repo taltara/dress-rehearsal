@@ -36,7 +36,7 @@ receipts:
 - **You choose who's on it.** Say the mix when you ask: *"make some of them Xbox players"*, *"all of them not
   technical"*, *"some like this, some like that"*. The panel leans that way, and the report says how each kind of person did.
 - **You see it before it starts.** A short setup, filled in from what you asked for: what they'll do, how many, who's
-  coming. Change it, cancel it, or leave it and it starts by itself after a minute.
+  coming. Change it, cancel it, or leave it and the run you asked for starts after 30 seconds.
 - **They say what they expect first.** Before a press that matters, each person says what they think will happen. When
   something else does, that's a finding, even if they got through.
 - **Fixes stay fixed.** Each verified fix becomes an automated test in your project, seen failing before the fix.
@@ -52,9 +52,10 @@ receipts:
 | Standard | 6 in two rounds + 2 to verify | A new flow before release |
 | Full | 12 in three rounds + 2 to verify | Launch, onboarding, money, health |
 
-1. You get the setup with everything filled in. It starts on its own after a minute unless you change or cancel it.
-2. Each round walks one frozen build. Personas run in the background, in parallel waves of up to four, each in its own
-   clean browser.
+1. You ask for a run and get the setup with everything filled in. It starts after 30 seconds unless you change or cancel
+   it. If your agent suggests a run you didn't ask for, it waits for your yes.
+2. Each round walks one frozen build. Each persona is played by a subagent on your machine, in parallel waves of up to
+   four, each in its own clean browser.
 3. Findings and ideas are merged and ranked by how many personas hit or proposed them on their own. Each finding is
    reproduced, pointed at the code that causes it, and fixed between rounds.
 4. Fresh personas verify. If they hit a new blocker, it's fixed and verified again.
@@ -84,8 +85,8 @@ the panel, in your own words: *"Make some of them first-time buyers and a couple
 **Needs:** an agent that can drive a browser against a running build, and subagents, since each persona is walked by its
 own subagent.
 
-**What the plugin runs.** Nothing by itself: it is Markdown instructions for your agent and two example findings files.
-It has no hooks, scripts or servers, and it sends and fetches nothing.
+**What the plugin runs.** Nothing unless you ask for a run: it is Markdown instructions for your agent and two example
+findings files. It has no hooks, scripts or servers, and it sends and fetches nothing.
 
 ## Honest limits
 

@@ -4,7 +4,7 @@ description: Use when building or changing a user-facing interface or flow (a pa
 license: MIT
 metadata:
   author: Tal Tarablus
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Dress rehearsal
@@ -32,8 +32,9 @@ users or analytics).
 
 ## The loop
 
-1. **Set up.** Show the owner the run before anything starts, filled in from their request with defaults for the rest.
-   It starts by itself after a minute if they leave it alone ([setup.md](setup.md)).
+1. **Set up.** A run starts only because the owner asked for one. Show them the setup first, filled in from their request
+   with defaults for the rest, and give them 30 seconds to change or cancel it. Then start the run they asked for. If the
+   run was your idea, wait for their yes ([setup.md](setup.md)).
 2. **Plan.** Take the tier from the setup (Quick 4, Standard 8, Full 14 personas). Lean the panel the way the owner asked ("some of them
    Xbox players", "all of them not technical"), then spread the rest with the quotas and the disruption deck
    ([cast-and-scenarios.md](cast-and-scenarios.md)). Give each persona a goal with an observable

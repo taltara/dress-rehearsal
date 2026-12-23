@@ -1,7 +1,7 @@
 # Set up the run
 
 Show the owner what is about to happen before anything runs, filled in from what they asked for. They can change it,
-start it, cancel it, or leave it alone and it starts by itself.
+start it or cancel it. A run they asked for starts after 30 seconds; one you suggested waits for their yes.
 
 ## Fill it in
 
@@ -31,27 +31,29 @@ Do only the reading this takes. Names, briefs and accounts come after the setup 
 ## Show it
 
 - **With a setup panel** (a tool that shows a dress rehearsal setup): say in one line what the run will be, then open the
-  panel, marking which kinds they asked for and which you chose. Its answer is final: use the setup it returns, which may
-  differ from what you passed in. On cancel, stop.
+  panel, marking which kinds they asked for and which you chose. Give it a 30-second countdown, or none if the run was
+  your idea or something is missing. Its answer is final: use the setup it returns, which may differ from what you
+  passed in. On cancel, stop.
 - **Without one, or when it says it couldn't be shown:** post this, without the quote marks, with the [brackets] filled in.
 
 > **Dress rehearsal: [what people will do]**
 > **N people:** [n kind] · [n kind] · [n kind] · [n mixed]
 > [What to walk, if not the whole flow]. On [devices]. [What happens afterwards].
 > **Needed first:** [list] (leave out if nothing is missing)
-> Starting in a minute. Change anything in your own words, or say cancel.
+> Each person is played by a subagent on your machine, up to [n] at a time.
+> Starting the run you asked for in 30 seconds. Change anything in your own words, or say cancel.
 
 ## When it starts
 
 | Situation | What to do |
 |---|---|
-| The owner asked for the run, nothing is missing | It starts by itself after a minute without an answer. If you can't wait and come back on your own, start right after posting, and end the message with "Starting now" instead |
-| Something is missing | Wait for the owner, however long it takes. Say "Tell me when it's ready" instead of "Starting in a minute" |
-| The run was your idea | Wait for a yes. No countdown |
+| The owner asked for the run, nothing is missing | Their request is the go-ahead. Give them 30 seconds to change or cancel, then start. If you can't wait and come back on your own, start right after posting, and end the message with "Starting the run you asked for now" instead |
+| Something is missing | Wait for the owner, however long it takes. Say "Tell me when it's ready" instead of "Starting the run you asked for in 30 seconds" |
+| The run was your idea | Say so, ask "Shall I start?" instead, and wait for a yes. Without one, there is no run |
 | They changed something | Show the change in one line and start on their go |
 
-Their request, plus the setup they saw, is the go-ahead: don't ask again with the cast. Starting never covers committing,
-merging, publishing or using real accounts. Fixes stay in the working copy for the owner to look at.
+What they asked for is the run in the setup they saw: its rounds, and checking again after a fix. It never covers
+committing, merging, publishing or using real accounts. Fixes stay in the working copy for the owner to look at.
 
 ## While it runs
 
