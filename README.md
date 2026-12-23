@@ -122,8 +122,8 @@ most personas proposed, every row opening to all its data) is a separate page te
 | `report-schema.md` | The `findings.json` format |
 | `run-modes.md` | Checking a change, comparing two versions, keeping fixes as tests, the reality check, custom counts, report-only runs, verification personas, no browser |
 
-**What the plugin runs.** Nothing by itself: it is Markdown instructions for your agent, one example findings file and an
-icon. It has no hooks, scripts or servers, and it sends and fetches nothing.
+**What the plugin runs.** Nothing by itself: it is Markdown instructions for your agent and one example findings file.
+It has no hooks, scripts or servers, and it sends and fetches nothing.
 
 ## Honest limits
 
