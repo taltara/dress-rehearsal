@@ -2,8 +2,7 @@
   "name": "dress-rehearsal",
   "version": "2.4.1",
   "description": "Real user experience and input, before your first user. Simulated users walk your running build in rounds; your agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report.",
-  "icon": "./icon.png",
-  "types": "./types/index.d.ts",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Tal Tarablus",
     "email": "thetalosteam@gmail.com",
@@ -13,7 +12,7 @@
   "repository": "https://github.com/taltara/dress-rehearsal",
   "documentationUrl": "https://github.com/taltara/dress-rehearsal",
   "supportUrl": "https://github.com/taltara/dress-rehearsal/issues",
-  "privacyPolicyUrl": "https://github.com/taltara/dress-rehearsal/blob/main/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/taltara/dress-rehearsal/blob/directory/PRIVACY.md",
   "termsOfServiceUrl": "https://github.com/taltara/dress-rehearsal/blob/main/LICENSE",
   "license": "MIT",
   "keywords": [

@@ -42,8 +42,6 @@ receipts:
   technical"*, *"some like this, some like that"*. The panel leans that way, and the report says how each kind of person did.
 - **You see it before it starts.** A short setup, filled in from what you asked for: what they'll do, how many, who's
   coming. Change it, cancel it, or leave it and it starts by itself after a minute.
-- **Watch it live.** In Claude Code, a panel shows each person's screen, what they're doing and what surprised them, then
-  the verdict.
 - **They say what they expect first.** Before a press that matters, each person says what they think will happen. When
   something else does, that's a finding, even if they got through.
 - **Fixes stay fixed.** Each verified fix becomes an automated test in your project, seen failing before the fix.
@@ -95,15 +93,11 @@ receipts:
 **Other agents that read Agent Skills**: copy `skills/dress-rehearsal/` into your agent's skills folder. The skill
 itself is plain Markdown; it needs a browser tool and subagents to run.
 
-Type `/dr` followed by what to test, or just ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."* Add who you
+Ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."* Add who you
 want on the panel, in your own words: *"Make some of them first-time buyers and a couple who aren't technical."*
 
 **Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
 MCP) and subagents.
-
-**The panel** (the setup card and the live view) needs Claude Code 2.1.354 or later, in the desktop app or a terminal. On
-older versions, on other agents, or when the chat isn't open on screen, the same setup is posted in the chat instead.
-The live view follows the persona driver's log.
 
 **Recommended: the persona driver.** [dress-rehearsal-driver](https://github.com/taltara/dress-rehearsal-driver) gives
 every persona its own isolated browser through one shell command: short change-only answers, no missed toasts, and a
@@ -128,10 +122,8 @@ most personas proposed, every row opening to all its data) is a separate page te
 | `report-schema.md` | The `findings.json` format |
 | `run-modes.md` | Checking a change, comparing two versions, keeping fixes as tests, the reality check, custom counts, report-only runs, verification personas, no browser |
 
-**What the plugin runs.** The skill is plain Markdown. The panel is a small readable module in `hooks/` (tests in `tests/`) that
-adds `/dr`, a tool that shows the setup and a tool that shows the live view. While a run is on, it reads that run's own
-folder: each persona's action log and a small picture of their screen. It sends nothing, fetches nothing, starts no other
-program and changes no files. `/dr` passes your request on to Claude as a message in the chat.
+**What the plugin runs.** Nothing by itself: it is Markdown instructions for your agent, one example findings file and an
+icon. It has no hooks, scripts or servers, and it sends and fetches nothing.
 
 ## Honest limits
 
