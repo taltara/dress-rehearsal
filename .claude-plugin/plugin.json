@@ -1,11 +1,9 @@
 {
   "name": "dress-rehearsal",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "description": "Real user experience and input, before your first user. Simulated users walk your running build in rounds; your agent reproduces and fixes what they trip on, fresh personas verify, and you get an actionable report.",
   "author": {
-    "name": "Tal Tarablus",
-    "email": "thetalosteam@gmail.com",
-    "url": "https://github.com/taltara"
+    "name": "Tal Tarablus"
   },
   "license": "MIT",
   "keywords": [
