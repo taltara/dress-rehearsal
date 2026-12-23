@@ -30,18 +30,16 @@ For "which of these is better?" between two designs, builds or pages.
 - **Name a winner only when** most pairs lean the same way and the winner has no blocker the other lacks. Otherwise the
   answer is "no clear difference", with what each does better. Never ask a persona which one they prefer.
 
-In the chat summary, the first line becomes `**<A, B or No clear difference>** · <product>: <what was compared> · <N>
-people, <2N> walks`, and this table goes under the headline. Problems in both versions go in the fix list once. There is no
+In the chat summary, the first line becomes `**[A, B or No clear difference]** · [product]: [what was compared] · N
+people, 2N walks`, and this table goes under the headline. Problems in both versions go in the fix list once. There is no
 ship verdict: record the winner instead.
 
-```markdown
-| | <A> | <B> |
-|---|---|---|
-| Reached the goal | <x>/<N> | <y>/<N> |
-| Pairs that did better here | <n> | <n> |
-| Where it lost or slowed people | <step: why> | <step: why> |
-| Surprises | <n> | <n> |
-```
+> | | A | B |
+> |---|---|---|
+> | Reached the goal | x/N | y/N |
+> | Pairs that did better here | n | n |
+> | Where it lost or slowed people | [step: why] | [step: why] |
+> | Surprises | n | n |
 
 Say that these are simulated people and that a few pairs show reasons, not odds.
 

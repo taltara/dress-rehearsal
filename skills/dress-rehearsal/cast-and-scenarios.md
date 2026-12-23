@@ -135,15 +135,17 @@ better at this product. If nothing is known, skip it and say so.
 
 ## Save the cast
 
-```
-docs/personas/
-  roles.md                     # each kind of person asked for: has, never had, doesn't know, goal
-  cast.json                    # each persona: who, role, traits (sourced/assumed), device, input, language, draws
-  calibration.md               # back-test hit rate per run
-  <flow>/briefs/P1.md          # the brief as sent
-  <flow>/<date>/findings.json  # report-schema.md
-  <flow>/setup.md              # stand-ins, the reset script, which personas run together
-```
+Keep these in `docs/personas/`:
+
+- `roles.md`: each kind of person asked for: what they have, never had and don't know, and their goal
+- `cast.json`: each persona: who, role, traits (sourced or assumed), device, input, language, draws
+- `calibration.md`: the back-test hit rate per run
+
+And in a folder there for each flow:
+
+- `briefs/P1.md`: the brief as sent, one file per persona
+- `findings.json`, in a folder named after the run's date: the shape is in [report-schema.md](report-schema.md)
+- `setup.md`: stand-ins, the reset script, which personas run together
 
 Rerun the cast against each release candidate. A finding that comes back is a regression; one that disappears is a
 fix you can now trust.

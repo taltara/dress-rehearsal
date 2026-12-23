@@ -3,53 +3,17 @@
 One file per run. The chat summary comes from it. Write it as you go: add a finding
 when a persona reports it, then update its `status` as you reproduce and fix it.
 
-```json
-{
-  "run": {
-    "product": "Tally", "flow": "Create and send a first invoice", "url": "the local dev build, invoices page",
-    "build": "a1b2c3d", "date": "2026-12-07", "tier": "standard", "cost": "3 rounds, 8 personas, about 2 h",
-    "verdict": "ship-after-fixes",
-    "verdict_reason": "No blockers left; one major finding is fixed but not yet verified.",
-    "headline": "Six of eight got through; returning users lost their drafts",
-    "roles": [{ "name": "Not technical", "audience": "inside", "done_when": "the invoice shows as Sent" }]
-  },
-  "panel": [
-    { "id": "P1", "name": "Dana, 52, bookkeeper", "role": "Not technical", "basis": "assumed", "device": "phone 390×844", "input": "touch",
-      "language": "en", "attitude": "sceptic", "level": "beginner", "visit": "returning after days",
-      "stakes": "her clients' money", "returning": true, "disruptions": ["back after 8 days"],
-      "round": "1", "goal_reached": false, "steps": 14, "quit_point": "Drafts list looked empty", "score": 2 }
-  ],
-  "funnel": {
-    "steps": ["Open", "Add client", "Line items", "Send", "Come back"],
-    "results": { "P1": ["pass", "pass", "struggle", "pass", "quit"] }
-  },
-  "backtest": [
-    { "id": "K1", "title": "Tax shows three decimals on the total", "caught_by": ["P1"] }
-  ],
-  "findings": [
-    {
-      "id": "F1", "title": "Drafts are hidden behind the filter menu",
-      "type": "friction", "severity": "major", "seen_by": ["P1"], "evidence": "seen",
-      "where": "/invoices", "quote": "Where did my invoice go? I'd assume it was lost.",
-      "repro": ["Create an invoice and leave without sending", "Open /invoices again"],
-      "expected": "The draft is listed", "actual": "Only sent invoices show until Drafts is picked under Filter",
-      "screenshot": "shots/F1.png", "status": "fixed", "size": "S",
-      "fix_hint": "List drafts by default, labelled Draft", "owner_decision": false,
-      "code": [{ "file": "src/invoices/List.tsx", "line": 42, "element": "Drafts filter" }],
-      "fix_prompt": "In src/invoices/List.tsx:42 (Drafts filter): list drafts by default, labelled Draft. Add a test."
-    }
-  ],
-  "ideas": [
-    { "id": "I1", "title": "Save a draft automatically when leaving", "kind": "feature", "raised_by": ["P1", "P3"],
-      "solves": ["F1"], "moment": "Leaving the invoice half-done", "quote": "I'd want it to just keep my draft." }
-  ],
-  "decisions": [
-    { "id": "D1", "question": "Add recurring invoices?", "raised_by": ["P1"], "why": "Two personas bill monthly" }
-  ],
-  "working": ["Everyone found Add client without help"],
-  "not_covered": ["Card payments", "Screen readers"]
-}
-```
+The shape, with one entry of each kind, is in [assets/example-shape.json](assets/example-shape.json). Read it before you
+write yours, and use the same names. The parts, in order:
+
+- `run`: the product, flow, build, date, tier, cost, verdict with its reason, the headline, and any roles asked for
+- `panel`: one entry per persona: who they are, how they used it, and how far they got
+- `funnel`: the steps, and each persona's result at each step
+- `backtest`: each known issue, and who caught it
+- `findings`, `ideas` and `decisions`: what came out of the run
+- `working` and `not_covered`: short lists
+
+A finished run is in [assets/example-findings.json](assets/example-findings.json).
 
 ## Field values
 
@@ -57,7 +21,7 @@ when a persona reports it, then update its `status` as you reproduce and fix it.
 |---|---|
 | `run.tier` | `quick`, `standard`, `full`, `custom` |
 | `run.mode` | `fix` (default), `report-only`, `change`, `compare` |
-| `run.verdict` | `ship`, `ship-after-fixes`, `hold`, `not-signed-off` (rules in SKILL.md); left out in a comparison |
+| `run.verdict` | `ship`, `ship-after-fixes`, `hold`, `not-signed-off` (rules under Verdict in the main skill file); left out in a comparison |
 | `run.winner` | only in a comparison: `A`, `B` or `none` |
 | `run.roles` | the roles the owner asked for: `name`, `audience` (`inside`, `outside`), `done_when`; optional |
 | `panel[].role` | the name of the requested role this persona fills; leave out for everyone else |

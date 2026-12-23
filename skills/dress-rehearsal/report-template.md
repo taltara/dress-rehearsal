@@ -36,32 +36,30 @@ is an opinion.
 
 ## Written report (when the owner wants one in the repository)
 
-Generate it from `findings.json`, so it says the same as the chat summary:
+Generate it from `findings.json`, so it says the same as the chat summary. Copy the quoted part without the quote marks, and fill in everything in [brackets] and every single letter that stands for a number.
 
-```markdown
-# Persona run: <flow> (<date>)
-
-<N> simulated personas (<k> built on assumptions) used <flow> on <build>, in <rounds> rounds, with state reset
-between them and fixes between rounds. **These are leads to check, not user research.**
-
-**Verdict: <verdict>.** <verdict reason>
-Reached the goal: <x>/<N> · Known issues caught: <a>/<b> · Open blockers: <n>
-
-## Fix list
-| ID | Finding | Type · severity | Seen by | Evidence | Size | Status |
-
-## By role
-| Role | Reached their finish line | What only they hit | What they made of it, in a quote |
-
-## For the owner to decide
-<Missing features and opinions: who raised them and why they matter.>
-
-## Panel and funnel
-| Persona | Device · input · language | Round | Goal | Quit at |
-| Step | P1 | P2 | … |   (each cell: passed, struggled, quit or skipped)
-
-## Ruled out
-<not-reproduced and artifact findings, one line each with the reason.>
-
-## What worked · Not covered
-```
+> # Persona run: [flow] ([date])
+>
+> N simulated personas (k built on assumptions) used [flow] on [build], in [rounds] rounds, with state reset
+> between them and fixes between rounds. **These are leads to check, not user research.**
+>
+> **Verdict: [verdict].** [verdict reason]
+> Reached the goal: x/N · Known issues caught: a/b · Open blockers: n
+>
+> ## Fix list
+> | ID | Finding | Type · severity | Seen by | Evidence | Size | Status |
+>
+> ## By role
+> | Role | Reached their finish line | What only they hit | What they made of it, in a quote |
+>
+> ## For the owner to decide
+> [Missing features and opinions: who raised them and why they matter.]
+>
+> ## Panel and funnel
+> | Persona | Device · input · language | Round | Goal | Quit at |
+> | Step | P1 | P2 | … |   (each cell: passed, struggled, quit or skipped)
+>
+> ## Ruled out
+> [not-reproduced and artifact findings, one line each with the reason.]
+>
+> ## What worked · Not covered

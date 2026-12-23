@@ -1,18 +1,13 @@
-<img src="https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/icon.jpg" alt="Dress rehearsal" width="160" align="right">
-
 # Dress rehearsal
 
-**Real user experience and input, before your first user.** Like [MiroFish](https://github.com/666ghj/MiroFish) for
-UI: a panel of simulated people walks your real, running build in a browser and shows you where they misread,
+**Real user experience and input, before your first user.** A panel of simulated people walks your real, running build in a browser and shows you where they misread,
 hesitate or quit. Your coding agent reproduces each finding, fixes it between rounds, and signs off only when fresh
 personas get through the final build.
 
 **An essential gate for every feature you build.** Code review checks the code. A dress rehearsal checks what people
 will do with it.
 
-Created by **Tal Tarablus** ([@taltara](https://github.com/taltara)) · thetalosteam@gmail.com
-
-![Example report](https://raw.githubusercontent.com/taltara/dress-rehearsal/readme-assets/report-example.jpg)
+Created by **Tal Tarablus**.
 
 ## In numbers
 
@@ -45,8 +40,8 @@ receipts:
 - **They say what they expect first.** Before a press that matters, each person says what they think will happen. When
   something else does, that's a finding, even if they got through.
 - **Fixes stay fixed.** Each verified fix becomes an automated test in your project, seen failing before the fix.
-- **Results you can act on.** One `findings.json` and a short summary in chat with a fix list. The optional HTML
-  report (below) adds **Copy as issue** and **Copy fix prompt** to every finding.
+- **Results you can act on.** One `findings.json` and a short summary in chat with a fix list. Each
+  reproduced finding comes with a fix prompt you can paste.
 - **Owners decide.** Feature requests and matters of taste go to you as decisions, not into the code.
 
 ## How a run goes
@@ -77,64 +72,25 @@ receipts:
 
 ## Used on
 
-- **[GETFIT](https://iget.fit)**: streamlined how people work through complex training plans and protocols.
-- **[Playbooq](https://playbooq.gg)**: removed the friction from scheduling and managing a gaming library.
+- **GETFIT**: streamlined how people work through complex training plans and protocols.
+- **Playbooq**: removed the friction from scheduling and managing a gaming library.
 - **Loby**: made the main user flow reliable and easy to use.
 
-## Install
+## Start a run
 
-**Claude Code**
+Ask for one on the flow you just built: *"Do a dress rehearsal of the checkout before we release."* Add who you want on
+the panel, in your own words: *"Make some of them first-time buyers and a couple who aren't technical."*
 
-```
-/plugin marketplace add taltara/dress-rehearsal
-/plugin install dress-rehearsal@dress-rehearsal
-```
+**Needs:** an agent that can drive a browser against a running build, and subagents, since each persona is walked by its
+own subagent.
 
-**Other agents that read Agent Skills**: copy `skills/dress-rehearsal/` into your agent's skills folder. The skill
-itself is plain Markdown; it needs a browser tool and subagents to run.
-
-Ask for a persona run on the flow you just built: *"Do a dress rehearsal of the checkout before we release."* Add who you
-want on the panel, in your own words: *"Make some of them first-time buyers and a couple who aren't technical."*
-
-**Needs:** an agent that can drive a browser against a running build (a built-in browser, Playwright or a browser
-MCP) and subagents.
-
-**Recommended: the persona driver.** [dress-rehearsal-driver](https://github.com/taltara/dress-rehearsal-driver) gives
-every persona its own isolated browser through one shell command: short change-only answers, no missed toasts, and a
-replayable log of every step. It's what lets personas run in parallel, and it works with any agent that can run a
-shell command.
-
-**Optional HTML report:** the offline `report.html` (the verdict, what to fix next and where it comes from, the ideas
-most personas proposed, every row opening to all its data) is a separate page template, not part of the plugin. Read it and its instructions on
-[its own page](https://github.com/taltara/dress-rehearsal/blob/readme-assets/report-page.md), and render a run's
-`findings.json` with it when you want one.
-
-## What's inside
-
-| File | What it is |
-|---|---|
-| `SKILL.md` | The loop, verdict rules, chat summary shape, red flags |
-| `setup.md` | What you see before a run starts, and what makes it start |
-| `cast-and-scenarios.md` | Tiers, quotas, the disruption deck, goals with a finish line, the back-test |
-| `brief-template.md` | The persona brief and its pre-launch checklist |
-| `harness.md` | Running safely in a shared browser: resets, time travel, harness artifacts |
-| `report-template.md` | Triage rules and the written report |
-| `report-schema.md` | The `findings.json` format |
-| `run-modes.md` | Checking a change, comparing two versions, keeping fixes as tests, the reality check, custom counts, report-only runs, verification personas, no browser |
-
-**What the plugin runs.** Nothing by itself: it is Markdown instructions for your agent and one example findings file.
+**What the plugin runs.** Nothing by itself: it is Markdown instructions for your agent and two example findings files.
 It has no hooks, scripts or servers, and it sends and fetches nothing.
 
 ## Honest limits
 
 These are simulated people. They don't get tired, use their thumbs, or lose interest over a week. A persona run
 finds what a careful newcomer would trip on; it doesn't replace watching real users.
-
-How the skill itself was tested, with and without it: [docs/testing.md](docs/testing.md).
-
-## Contributing and contact
-
-Issues and discussions are open. For collaborations: thetalosteam@gmail.com.
 
 ## License
 

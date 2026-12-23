@@ -33,15 +33,13 @@ Do only the reading this takes. Names, briefs and accounts come after the setup 
 - **With a setup panel** (a tool that shows a dress rehearsal setup): say in one line what the run will be, then open the
   panel, marking which kinds they asked for and which you chose. Its answer is final: use the setup it returns, which may
   differ from what you passed in. On cancel, stop.
-- **Without one, or when it says it couldn't be shown:** post this.
+- **Without one, or when it says it couldn't be shown:** post this, without the quote marks, with the [brackets] filled in.
 
-```markdown
-**Dress rehearsal: <what people will do>**
-**<N> people:** <n kind> · <n kind> · <n kind> · <n mixed>
-<What to walk, if not the whole flow>. On <devices>. <What happens afterwards>.
-**Needed first:** <list> (leave out if nothing is missing)
-Starting in a minute. Change anything in your own words, or say cancel.
-```
+> **Dress rehearsal: [what people will do]**
+> **N people:** [n kind] · [n kind] · [n kind] · [n mixed]
+> [What to walk, if not the whole flow]. On [devices]. [What happens afterwards].
+> **Needed first:** [list] (leave out if nothing is missing)
+> Starting in a minute. Change anything in your own words, or say cancel.
 
 ## When it starts
 

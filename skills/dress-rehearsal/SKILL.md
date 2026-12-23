@@ -77,7 +77,7 @@ runs and runs without a browser: [run-modes.md](run-modes.md).
 - Only `seen` and `code` findings count. A fix that hasn't passed a verification round still counts as open for
   Ship, and is listed under Ship after fixes.
 - An outside role (someone the flow can't serve, see cast-and-scenarios.md) has its own finish line and its own count
-  under **By role**: leave it out of "Reached the goal" (so <N> is everyone else) and of "reached every goal" above,
+  under **By role**: leave it out of "Reached the goal" (so N is everyone else) and of "reached every goal" above,
   unless the whole panel is that role. What it finds counts like any other finding.
 - A fix for something only one role hit stays `fixed`, not `verified`, until someone in that role walks the final build.
 - A known issue that is still open counts for the verdict too, and gets its own line in the summary.
@@ -85,23 +85,23 @@ runs and runs without a browser: [run-modes.md](run-modes.md).
 
 ## Chat summary (post exactly this shape)
 
-```markdown
-**<Verdict>** · <product>: <flow> · <tier>, <N> personas, <rounds> rounds
-<headline>. <verdict reason>
+Copy the quoted part without the quote marks, and fill in everything in [brackets] and every single letter that stands for a number.
 
-Reached the goal: <x>/<N> (final build <y>/<z>, or "no verification round") · Known issues caught: <a>/<b> (or "none listed") · Open blockers: <n>
-**By role:** <role> <x>/<seats> <reached what>: <their top finding, "k of n">; <next role> (leave out if no roles were set)
-
-**Fix next**
-1. <id> <title> · <severity> <type> · seen by <n> · size <S/M/L> · <status>
-   (up to 5, open first, then fixed but not verified)
-
-**Known before, still open:** <title>; <title> (leave out if none)
-**Top ideas** (by how many personas proposed them): <I1 title> (<n>/<N>); <I2 title> (<n>/<N>) (leave out for a Quick run)
-**For you to decide:** <D1 question>; <D2 question>
-**Not covered:** <list>
-Findings: <path to findings.json>
-```
+> **[Verdict]** · [product]: [flow] · [tier], N personas, [rounds] rounds
+> [headline]. [verdict reason]
+>
+> Reached the goal: x/N (final build y/z, or "no verification round") · Known issues caught: a/b (or "none listed") · Open blockers: n
+> **By role:** [role] x/[seats] [reached what]: [their top finding, "k of n"]; [next role] (leave out if no roles were set)
+>
+> **Fix next**
+> 1. [id] [title] · [severity] [type] · seen by n · size [S/M/L] · [status]
+>    (up to 5, open first, then fixed but not verified)
+>
+> **Known before, still open:** [title]; [title] (leave out if none)
+> **Top ideas** (by how many personas proposed them): [I1 title], n/N; [I2 title], n/N. Leave out for a Quick run
+> **For you to decide:** [D1 question]; [D2 question]
+> **Not covered:** [list]
+> Findings: [path to findings.json]
 
 ## Quick reference
 
